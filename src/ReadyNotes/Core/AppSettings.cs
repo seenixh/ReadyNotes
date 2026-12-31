@@ -43,6 +43,10 @@ public sealed class AppSettings
     public string StickyColor { get; set; } = "Yellow";
     /// <summary>The names of the stickers that were picked last, the latest first.</summary>
     public List<string> Stickers { get; set; } = [];
+    /// <summary>The IDs of the notes that were opened last, the latest first. Null when a version before 1.17 wrote the settings.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public List<string>? RecentNotes { get; set; }
+    /// <summary>They are in the menu of the app's icon in the taskbar.</summary>
+    public bool RecentInTaskbar { get; set; } = true;
     /// <summary>After how many minutes without use binders with a password are locked again; 0 for only when the window is closed.</summary>
     public int LockAfter { get; set; } = 15;
     /// <summary>What is on the desktop comes back when the user signs in to Windows.</summary>
@@ -112,6 +116,7 @@ public sealed class AppSettings
         s.BackupsKept = Math.Clamp(s.BackupsKept, 0, 999);
         if (string.IsNullOrWhiteSpace(s.Font)) s.Font = "Segoe UI";
         s.Folded ??= [];
+        s.RecentNotes = s.RecentNotes == null ? null : [.. s.RecentNotes.Where(n => !string.IsNullOrEmpty(n)).Distinct()];
         s.Stickers = [.. (s.Stickers ?? []).Where(n => !string.IsNullOrEmpty(n)).Distinct()];
         if (s.ListByTitle == true) s.ListOrder = ListOrder.Name;
         s.ListByTitle = null;

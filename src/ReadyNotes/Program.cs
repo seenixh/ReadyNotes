@@ -13,6 +13,7 @@ namespace ReadyNotes;
 /// Where the app starts. When it is open already, this start only passes on what to open and brings that window to the
 /// front. "--backup" makes the backup that is due and shows nothing: Windows' task scheduler starts it that way.
 /// "--quiet" shows only what is on the desktop, post-its and reminders that are due, and not the window with the notes.
+/// "--note" and an ID opens that note: the menu of the taskbar icon starts it that way.
 /// "--updated" comes from the installer after an update, with "--settings" when it was asked for there, or "--minimized".
 /// </summary>
 public static class Program
@@ -25,6 +26,9 @@ public static class Program
 
     /// <summary>Files to open as notes.</summary>
     public static IReadOnlyList<string> Files { get; private set; } = [];
+
+    /// <summary>The ID of a note to open.</summary>
+    public static string? Note { get; private set; }
 
     /// <summary>Started by Windows for what is on the desktop, not by the user.</summary>
     public static bool Quiet { get; private set; }
@@ -47,6 +51,7 @@ public static class Program
             else if (args[i] == "--updated") Updated = true;
             else if (args[i] == "--minimized") Minimized = true;
             else if (args[i] == "--settings") ShowsSettings = true;
+            else if (args[i] == TaskbarMenu.OpenNote && i + 1 < args.Length) Note = args[++i];
             else if (args[i] == "--data-dir" && i + 1 < args.Length) AppPaths.Use(args[++i]);
             else if (!args[i].StartsWith("--", StringComparison.Ordinal)) files.Add(Path.GetFullPath(args[i]));
         }
@@ -62,7 +67,7 @@ public static class Program
         {
             if (Updated && !Wait(3000)) return 0; // it was opened meanwhile
             else if (Updated) return Run();
-            if (HandOver(Quiet ? [AutoStart.Quiet] : files)) return 0;
+            if (HandOver(Quiet ? [AutoStart.Quiet] : Note != null ? [TaskbarMenu.OpenNote, Note] : files)) return 0;
             if (!Wait(15_000)) // it is closing, or it hangs
             {
                 System.Windows.MessageBox.Show("Ready Notes is already running but doesn't answer. Close it in the Task Manager and start it again. What you typed is saved.", "Ready Notes");

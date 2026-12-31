@@ -95,6 +95,7 @@ public sealed class PasswordWindow : PasswordAsking
         else if (!b.HasPassword)
         {
             Body.Children.Add(Words($"The notes in \"{b.Name}\" can then only be seen with the password: in the app, in its file on this PC, in searches, older versions, reminders and new backups. The name of the binder stays readable."));
+            if (!b.HasPassword) Body.Children.Add(Words("If you pinned one of them in the menu of the taskbar icon, unpin it there: Windows keeps its title.", dim: true));
             Body.Children.Add(Words("The binder is locked when you close the app, and after a while without use."));
             var warning = Words("Nobody can find out or reset the password. If you forget it, these notes are gone for good.");
             warning.FontWeight = FontWeights.SemiBold;

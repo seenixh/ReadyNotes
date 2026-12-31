@@ -284,6 +284,8 @@ public sealed partial class SettingsWindow : SmallWindow
         Check("Show the list of notes", _s.ShowList, on => _s.ShowList = on, "sidebar");
         Check("Show the headings beside the note", _s.ShowHeadings, on => _s.ShowHeadings = on, "outline table of contents");
         Check("Bring back desktop post-its when I sign in to Windows", _s.DeskWithWindows, on => _s.DeskWithWindows = on, "start startup sticky notes reminders");
+        Check("List recent notes in the menu of the taskbar icon", _s.RecentInTaskbar, on => _s.RecentInTaskbar = on, "jump list recently opened pin right-click");
+        Caption("Right-click the app's icon in the taskbar to open one. The pin beside a note keeps it there. Notes in a binder with a password are never listed. If nothing shows, jump lists are switched off in Windows: Settings > Personalization > Start.", 24);
         Pick("Binders in the sidebar", ["All in one list", "Tabs", "Drop-down menu", "Icons beside the notes"], (int)_s.BinderView, i => _s.BinderView = (BinderView)i, "list view tabbed dropdown column");
     }
 

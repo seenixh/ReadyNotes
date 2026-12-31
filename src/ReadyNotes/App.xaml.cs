@@ -17,6 +17,7 @@ public partial class App : Application
     private Desk? _desk;
     private MainWindow? _window;
     private AutoStart? _auto;
+    private TaskbarMenu? _menu;
     private int _problems;
     private bool _started, _ending, _closed;
 
@@ -46,6 +47,8 @@ public partial class App : Application
             _started = true;
             Program.Listen(open => Dispatcher.BeginInvoke(() => Asked(open)));
             _window?.Open(Program.Files);
+            if (Program.Note != null) (_window ?? MakeWindow()).OpenNote(Program.Note);
+            if (TaskbarMenu.Works) _menu = new TaskbarMenu(_work);
             StartUpdates();
             var database = store.FilePath;
             Dispatcher.BeginInvoke(() =>
@@ -73,6 +76,7 @@ public partial class App : Application
         window.StaysBehind = () => !_ending && !_desk!.IsEmpty;
         window.Closed += (_, _) => { _closed = true; Shutdown(); };
         window.InstallWanted += InstallNow;
+        window.Deactivated += (_, _) => _menu?.Refresh(); // a right-click on the taskbar may come next
         if (Program.Updated && !Program.ShowsSettings && !_started) ShowBehind(window); else window.Show();
         if (_news != null) { window.Tell(_news); _news = null; }
         if (Program.ShowsSettings && !_started) Dispatcher.BeginInvoke(() => window.Do("updatesettings"), DispatcherPriority.ApplicationIdle);
@@ -87,6 +91,7 @@ public partial class App : Application
         if (open.Contains(Program.ExitRequest)) { _noUpdate = true; End(); return; }
         if (open.Contains(AutoStart.Quiet)) { _desk!.Remind(); return; }
         var window = _window ?? MakeWindow();
+        if (open is [TaskbarMenu.OpenNote, var note]) { window.OpenNote(note); return; }
         window.ComeToFront();
         window.Open(open);
     }
@@ -140,6 +145,7 @@ public partial class App : Application
         try
         {
             Save();
+            _menu?.Refresh();
             _desk?.Leave();
             _auto?.Finish();
             _copy.Wait(15_000); // not cut off in the middle

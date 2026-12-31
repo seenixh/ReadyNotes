@@ -277,6 +277,7 @@ public partial class MainWindow : Window
             var before = _pane;
             WriteIn(Other);
             if (before.Page == null) CloseSide(before);
+            _work.Opened(n);
             return;
         }
         var side = _pane;
@@ -321,7 +322,7 @@ public partial class MainWindow : Window
             if (tab) e.Focus();
         }
         else { side.Host.Content = null; PostIts.Editor = Spaces.Editor = Stamps.Editor = null; Undoes(null); }
-        if (n != null) { _seen.Remove(n.Id); _seen.Insert(0, n.Id); if (_seen.Count > 30) _seen.RemoveAt(30); }
+        if (n != null) { _seen.Remove(n.Id); _seen.Insert(0, n.Id); if (_seen.Count > 30) _seen.RemoveAt(30); _work.Opened(n); }
         ShowAround();
     }
 

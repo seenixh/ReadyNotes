@@ -36,6 +36,15 @@ public partial class MainWindow
         }, DispatcherPriority.Loaded);
     }
 
+    /// <summary>Opens a note out of the menu of the taskbar icon. One that is pinned there may have been deleted since, or be in a binder that is locked.</summary>
+    public void OpenNote(string id)
+    {
+        ComeToFront();
+        if (_work.Find(id) == null && _work.BinderOfId(id) is { IsLocked: true } locked && !Unlocks(locked)) return;
+        if (_work.Find(id) is { } n) Show(n);
+        else SayFor(10, "That note isn't there any more. To take it off the menu, right-click the icon in the taskbar and unpin it.");
+    }
+
     /// <summary>Asks for the password of a binder, for something in it that is wanted from the desktop.</summary>
     public void ShowLocked(Binder b)
     {

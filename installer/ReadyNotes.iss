@@ -23,14 +23,17 @@
   #define Source "..\dist\app"
 #endif
 #define ExeName "ReadyNotes.exe"
+#define IconFile "quill.ico"
 #ifdef TestBuild
   #define AppId "{{70DC7B01-DB06-4FB6-97C6-8E539A050765}"
   #define AppName "Ready Notes Test"
   ; It asks the copy that uses the notes in the folder given with /TestData="folder", not the one that uses %APPDATA%
+  #define Pinned "{param:TestPinned}"
   #define ExitOptions "'--exit --data-dir ""' + ExpandConstant('{param:TestData}') + '""'"
 #else
   #define AppId "{{6D5CB7E9-0788-4C0D-BA6B-9A1248E568E7}"
   #define AppName "Ready Notes"
+  #define Pinned "{userappdata}\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar"
   #define ExitOptions "'--exit'"
 #endif
 
@@ -60,10 +63,11 @@ MinVersion=10.0.17763
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 WizardStyle=modern
-; Windows keeps a copy of every program's icon. This tells it at the end that they may have changed, so that it shows a new one.
+; Windows keeps a copy of every program's icon. This tells it at the end that they may have changed. Programs that are running,
+; such as the taskbar with its menu, keep a picture they have loaded all the same: see [Icons].
 ChangesAssociations=yes
 SetupIconFile=..\src\ReadyNotes\Assets\app.ico
-UninstallDisplayIcon={app}\{#ExeName}
+UninstallDisplayIcon={app}\{#IconFile}
 UninstallDisplayName={#AppName}
 #ifdef TestBuild
 Compression=lzma2/fast
@@ -84,9 +88,11 @@ Name: "desktopicon"; Description: "Put a shortcut on the desktop"; Flags: unchec
 [Files]
 Source: "{#Source}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
+; A picture that Windows has loaded for a file stays until the next sign-in, whatever comes into that file. So the icon has a
+; file of its own, and WITH ANOTHER ICON THAT FILE NEEDS ANOTHER NAME (here, in ReadyNotes.csproj and in TaskbarMenu.cs).
 [Icons]
-Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#ExeName}"; Comment: "Notes in tabs that save themselves as you type"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#ExeName}"; Tasks: desktopicon
+Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#ExeName}"; IconFilename: "{app}\{#IconFile}"; Comment: "Notes in tabs that save themselves as you type"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#ExeName}"; IconFilename: "{app}\{#IconFile}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#ExeName}"; Flags: nowait skipifsilent
@@ -103,6 +109,37 @@ external 'CloseHandle@kernel32.dll stdcall';
 function UpdateMode: String;
 begin
   Result := Lowercase(ExpandConstant('{param:UPDATE|}'));
+end;
+
+procedure SHChangeNotify(wEventId: Longint; uFlags: Longword; dwItem1: String; dwItem2: Longword);
+external 'SHChangeNotify@shell32.dll stdcall';
+
+// The shortcut that Windows made when the app was pinned to the taskbar takes its icon from quill.ico too (see [Icons])
+procedure RenewPinnedIcon;
+var
+  FileName, Icon: String;
+  Shell, Link: Variant;
+begin
+  FileName := ExpandConstant('{#Pinned}\{#AppName}.lnk');
+  Icon := ExpandConstant('{app}\{#IconFile},0');
+  if not FileExists(FileName) then exit;
+  try
+    Shell := CreateOleObject('WScript.Shell');
+    Link := Shell.CreateShortcut(FileName);
+    if CompareText(Link.TargetPath, ExpandConstant('{app}\{#ExeName}')) <> 0 then exit;
+    if CompareText(Link.IconLocation, Icon) = 0 then exit;
+    Link.IconLocation := Icon;
+    Link.Save;
+    SHChangeNotify($00002000, $1005, FileName, 0);  // SHCNE_UPDATEITEM, SHCNF_PATHW or SHCNF_FLUSH
+    Log('The pinned shortcut has the icon of its own file now');
+  except
+    Log('The pinned shortcut could not be changed: ' + GetExceptionMessage);
+  end;
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then RenewPinnedIcon;
 end;
 
 // The copy that started its own update saves and ends by itself

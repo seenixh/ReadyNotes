@@ -1,0 +1,225 @@
+// The stickers by topic, as they are offered. Between two | is one sticker:
+//   ⚙️ Gear; cog machine     a color symbol of Windows, what it shows, and after the ; other words it is found by
+//   🔩                       one that has its name in another topic
+//   =blueprint               one that is drawn in Stickers.Drawn.cs or the files next to it, by its name
+//   =el-*                    all drawn ones whose names begin like this
+// Notes keep the symbol or the name. What is taken out here is still shown on the notes that have it.
+
+# Basics
+=smile | =laugh | =love | =cool | =wink | =surprised | =sad | =angry
+=check | =cross | =star | =heart | =question | =attention | =warning | =thumb | =pin | =flag | =bulb | =clock
+=sun | =cloud | =rainbow | =flower | =leaf | =paw | =balloon | =gift | =crown | =trophy | =coffee | =fire
+
+# Words
+=great | =thanks | =wow | =nice | =idea | =todo | =done | =important | =urgent | =new
+=w-yes | =w-no | =w-ok | =w-maybe | =w-hello | =w-welcome | =w-please | =w-sorry | =w-congrats | =w-birthday
+=w-luck | =w-getwell | =w-loveit | =w-favorite | =w-perfect | =w-welldone | =w-super | =w-fun | =w-yum | =w-tasty
+=w-start | =w-stop | =w-go | =w-next | =w-end | =w-now | =w-later | =w-today | =w-tomorrow | =w-thisweek | =w-weekend | =w-always | =w-never
+=w-progress | =w-waiting | =w-hold | =w-review | =w-approved | =w-rejected | =w-canceled | =w-finished | =w-draft | =w-final | =w-copy | =w-sample
+=w-passed | =w-failed | =w-fixed | =w-broken | =w-bug | =w-test | =w-danger | =w-caution | =w-fragile | =w-private | =w-secret | =w-confidential
+=w-paid | =w-due | =w-overdue | =w-pay | =w-sale | =w-sold | =w-free | =w-buy | =w-sell | =w-holdit | =w-profit | =w-loss | =w-bullish | =w-bearish | =w-budget | =w-tax
+=w-call | =w-email | =w-meeting | =w-readme | =w-remember | =w-homework | =w-exam | =w-recipe | =w-shopping | =w-vacation | =w-doctor | =w-medicine
+=w-here | =w-exit | =w-entrance | =w-north | =w-south | =w-east | =w-west
+
+# Faces
+🙂 Slight smile; happy | 😀 Grin; happy | 😃 Big smile; happy | 😄 Smile with happy eyes | 😁 Beaming; teeth | 😆 Laughing hard; haha | 😅 Relieved laugh; sweat phew | 🤣 Rolling on the floor; haha lol | 😂 Tears of joy; lol crying laugh | 🙃 Upside down; silly
+😉 Winking | 😊 Blushing; happy shy | 😇 Angel; halo innocent | 🥰 Full of love; hearts | 😍 Heart eyes; in love | 🤩 Starstruck; amazed stars | 😘 Blowing a kiss | 😚 Kissing | 😋 Yummy; delicious tongue | 😛 Tongue out | 😜 Joking; wink tongue | 🤪 Goofy; crazy
+🤑 Money face; rich dollar | 🤗 Hug | 🤭 Giggle; oops hand | 🤫 Quiet; shh secret | 🤔 Thinking; hmm | 🫡 Salute; yes sir | 🤐 Zipped mouth; secret | 🤨 Doubtful; eyebrow | 😐 Neutral; meh | 😑 Not amused | 😶 Speechless | 🫥 Invisible; dotted | 😏 Smirk | 😒 Annoyed | 🙄 Rolling eyes | 😬 Awkward; grimace
+😌 Relieved; calm | 😔 Thoughtful; down sad | 😪 Sleepy | 😴 Asleep; zzz | 😎 Sunglasses; cool | 🤓 Nerd; glasses clever | 🧐 Inspecting; monocle | 🥳 Party face; celebrate birthday | 🤠 Cowboy; hat | 🥸 Disguise
+😕 Confused | 😟 Worried | 🙁 Slight frown; sad | 😮 Astonished; wow | 😲 Shocked | 😳 Flushed; embarrassed | 🥺 Pleading; please puppy | 🥹 Holding back tears; touched | 😨 Afraid; fear | 😰 Anxious; cold sweat | 😥 Let down; sad | 😢 Crying; tear sad | 😭 Sobbing; tears sad | 😱 Screaming; horror | 😖 Struggling | 😣 Trying hard | 😞 Disappointed | 😓 Hard work; sweat | 😩 Weary | 😫 Exhausted; tired | 🥱 Yawning; bored tired
+😤 Huffing; proud | 😡 Furious; angry red | 😠 Mad; angry | 🤬 Swearing; angry | 😈 Little devil; mischief | 💀 Skull; dead | 💩 Poop | 🤡 Clown | 👻 Ghost; halloween | 👽 Alien; space | 👾 Game monster; arcade | 🤖 Robot; machine
+😵‍💫 Dizzy; spirals | 🤯 Mind blown; exploding | 🥵 Hot; sweating heat | 🥶 Freezing; cold | 🤤 Drooling; hungry | 😷 Face mask; sick mask | 🤒 Fever; sick thermometer | 🤕 Hurt; bandage head | 🤢 Feeling sick; nausea green | 🤮 Throwing up; sick vomit | 🤧 Sneezing; cold tissue flu | 🫠 Melting; heat | 🫣 Peeking | 🫨 Shaking | 🫤 Unsure | 🫩 Worn out; tired bags
+😸 Grinning cat | 😹 Laughing cat | 😻 Cat in love | 😼 Smirking cat | 🙀 Shocked cat | 😿 Crying cat | 😾 Grumpy cat | 🙈 See no evil; monkey | 🙉 Hear no evil; monkey | 🙊 Speak no evil; monkey
+☺️ Classic smile; happy | ☹️ Sad frown | 😗 Kissing softly | 😙 Kissing with a smile | 😝 Squinting tongue; silly | 🥲 Smiling with a tear; touched | 🤥 Lying; long nose | 🥴 Woozy; tipsy | 😵 Knocked out; dizzy | 😦 Frowning with open mouth | 😧 Anguished | 😯 Hushed; surprised | 🫢 Oops; hand over mouth | 🫪 Distorted face | 👿 Angry little devil | 👹 Ogre; monster | 👺 Goblin; monster | 😽 Kissing cat
+
+# Hands
+👍 Thumb up; good yes like | 👎 Thumb down; bad no | 👌 OK hand; fine | ✌️ Victory; peace two | 🤞 Fingers crossed; luck | 🫰 Snap; finger heart | 🤟 Love you sign | 🤘 Rock on; horns | 🤙 Call me; shaka | 👈 Points left | 👉 Points right | 👆 Points up | 👇 Points down | ☝️ One finger; first index | 🫵 You; points
+👋 Waving; hello bye | 🤚 Back of a hand | 🖐️ Five fingers; open hand | ✋ Raised hand; stop | 🖖 Live long; vulcan | 🫱 Hand to the right | 🫲 Hand to the left | 🫳 Palm down | 🫴 Palm up | 🤏 Pinch; small little | 👏 Applause; clap bravo | 🙌 Hooray; hands up | 🫶 Heart hands; love | 👐 Open hands | 🤲 Cupped hands | 🤝 Handshake; deal agreement | 🙏 Folded hands; please thanks pray
+✊ Raised fist | 👊 Fist bump | 🤛 Fist left | 🤜 Fist right | ✍️ Writing; sign note pen | 💅 Nail polish | 🤳 Selfie; phone | 💪 Strong arm; muscle
+🤌 Pinched fingers; italian | 🫷 Push left; stop | 🫸 Push right; stop | 👀 Eyes; look see
+
+# People
+👶 Baby | 🧒 Child; kid | 👦 Boy | 👧 Girl | 🧑 Person; adult | 👨 Man | 👩 Woman | 🧔 Beard; man | 👱 Blond person | 🧑‍🦰 Red hair | 🧑‍🦱 Curly hair | 🧑‍🦳 White hair | 🧑‍🦲 Bald | 🧓 Older person; grandparent senior | 👴 Old man; grandfather | 👵 Old woman; grandmother
+👪 Family; parents children kids | 👫 Couple; man woman holding hands | 👭 Two women; friends | 👬 Two men; friends | 💏 Kiss; couple | 💑 In love together; couple heart | 🤰 Expecting; pregnant | 🤱 Nursing; mother baby | 🧑‍🍼 Feeding a baby; parent | 👤 One person; user profile | 👥 Two persons; users group team | 🫂 Hugging; comfort | 🗣️ Speaking; talk | 👣 Footprints; steps
+🙋 Hand up; question me | 🙅 Says no; not | 🙆 Says OK | 💁 Helping; information | 🙇 Bowing; thanks sorry | 🤦 Facepalm; oh no | 🤷 Shrug; don't know | 🙎 Pouting | 🙍 Frowning person | 🧏 Can't hear; deaf
+🚶 Walking; walk on foot | 🧍 Standing | 🧎 Kneeling | 🏃 Running; run jog | 💃 Dancing woman; dance | 🕺 Dancing man; dance | 👯 Party people; dance | 🧖 In the sauna; spa steam | 🧘 Yoga; meditation relax | 🛀 In the bath | 🛌 In bed; sleep rest | 💇 Haircut; barber | 💆 Massage; relax
+🧑‍🦯 With a white cane; blind | 🧑‍🦼 In a power wheelchair | 🧑‍🦽 In a wheelchair
+🎅 Santa Claus; christmas | 🤶 Mrs. Claus; christmas | 🧙 Wizard; magic | 🧚 Fairy; magic | 🧛 Vampire; halloween | 🧜 Mermaid; sea | 🧝 Elf | 🧞 Genie | 🧟 Zombie; halloween | 🧌 Troll | 🦸 Superhero; hero cape | 🦹 Villain | 👼 Little angel
+🧕 Headscarf; woman | 👳 Turban; man | 👲 Cap; man
+
+# Jobs
+🧑‍⚕️ Doctor; nurse medical health | 🧑‍🔬 Scientist; lab science | 👷 Construction worker; builder engineer hard hat | 🧑‍🔧 Mechanic; plumber repair engineer | 🧑‍🏭 Welder; factory worker | 🧑‍🍳 Cook; chef kitchen | 🧑‍🏫 Teacher; school professor | 🧑‍🎓 Graduate; student | 🧑‍💻 Programmer; computer developer | 🧑‍💼 Office worker; business manager
+🧑‍🌾 Farmer; gardener | 🧑‍🚒 Firefighter; fire | 👮 Police officer; cop | 🕵️ Detective; spy search | 💂 Guard; london | 🧑‍✈️ Pilot; captain plane | 🧑‍🚀 Astronaut; space | 🧑‍⚖️ Judge; law court | 🧑‍🎤 Singer; music star | 🧑‍🎨 Artist; painter | 🥷 Ninja | 🤵 Tuxedo; groom | 👰 Bride; wedding | 👸 Princess | 🤴 Prince | 🫅 Royal; king queen crown | 👩‍⚕️ Woman doctor; nurse | 👨‍⚕️ Man doctor; nurse | 👩‍🔬 Woman scientist; lab | 👨‍🔬 Man scientist; lab | 👩‍🏫 Woman teacher; school | 👩‍🍳 Woman cook; chef | 👩‍🔧 Woman mechanic; repair | 👩‍💻 Woman programmer; computer | 👩‍🚒 Woman firefighter | 👩‍🌾 Woman farmer | 👷‍♀️ Woman builder; engineer construction | 👷‍♂️ Man builder; engineer construction
+🛎️ Service bell; hotel reception | 💈 Barber pole; haircut
+
+# Engineering
+⚙️ Gear; cog machine settings | =gears | 🔧 Wrench; spanner tool | 🔨 Hammer; tool | 🛠️ Hammer and wrench; tools repair | 🪛 Screwdriver; tool | 🔩 Nut and bolt; screw | 🧰 Toolbox; tools | 🪚 Saw; carpenter wood | ⚒️ Hammer and pick; tools | ⛏️ Pick; mining dig | 🪓 Axe; wood | 🪏 Shovel; dig spade | 🗜️ Clamp; vise press | ⛓️ Chains; link | 🔗 Chain links; link connection | 🪝 Hook; crane | 🧲 Magnet; magnetic
+📐 Set square; triangle ruler drafting | 📏 Ruler; measure length | =blueprint | =dividers | =caliper | =tape | =level | =drill | =multimeter
+🔋 Battery; power charge | 🪫 Low battery; empty power | 🔌 Plug; electric power socket | 💡 Bulb; light idea electric | =chip | =circuit | =resistor | =oscilloscope | ⚡ High voltage; electricity lightning power
+🏗️ Building site; construction crane | =crane | =excavator | 🚧 Roadworks; construction barrier | 🧱 Bricks; wall construction | =beam | =truss | =pipe | =valve | =gauge | =motor | =robotarm | =printer3d
+🏭 Factory; industry plant | =windturbine | =solarpanel | =pylon | =watertower | 🛢️ Oil drum; barrel | ⛽ Fuel pump; gas petrol station | 🎛️ Control knobs; panel | 🎚️ Slider; control | 🛰️ Satellite; space orbit | 📡 Dish; antenna signal | 🤖 | 👷 | 🧑‍🔧 | 🧑‍🏭 | =hardhat | 🪜 Ladder; climb | 🪵 Wood; log timber | 🧯 Fire extinguisher; safety | 🚀 | 🔥
+
+# Science
+🔬 Microscope; lab biology | 🔭 Telescope; astronomy stars | 🧪 Test tube; chemistry lab | 🧫 Petri dish; bacteria lab | 🧬 DNA; genetics gene helix | ⚗️ Alembic; chemistry distill | ⚛️ Atom; physics nuclear | =flask | =beaker | =roundflask | =burner | =molecule | =water | =benzene | =el-h | =el-c | =el-o | =el-fe | =el-au | =math-pi | =math-force
+🧑‍🔬 | 🧲 | 🌡️ Thermometer; temperature fever heat | ⚖️ Scales; balance weigh justice law | 🧮 Abacus; count math | 📊 | 📈 | =graph | =sine | =prism | =pendulum | =emc2
+☢️ Radioactive; nuclear danger | ☣️ Biohazard; danger virus | 🦠 Germ; virus bacteria microbe | =cell | =virus | 🧠 Brain; mind neuro | 👁️ Eye; see vision | 🦴 Bone; fossil skeleton | 🦖 T. rex; dinosaur | 🦕 Long-necked dinosaur; sauropod | 🌋 | 🪨 | 🌍 | 🪐 | 🌌 | 🛰️ | 📡 | 🚀 Rocket; space launch | 🤖 | 🥼 Lab coat; science doctor | 🥽 Goggles; safety glasses | 🧤 | 🔋 | ⚡ | 💡
+➕ Plus; add math | ➖ Minus; subtract math | ✖️ Times; multiply math | ➗ Divided by; division math | 🟰 Equals; math | ♾️ Infinity; endless
+
+# Math
+➕ | ➖ | ✖️ | ➗ | 🟰 | ♾️ | =math-* | =graph | =sine | =emc2 | =percent | =piechart | =calculator | 🧮 | 📐 | 📏 | 🔢 | 💯 | =dividers
+
+# Chemical elements
+=el-*
+
+# Medicine
+💊 Pill; medicine capsule tablet | 💉 Syringe; shot vaccine injection needle | =medbottle | =blister | =dropper | =infusion | 🧪 | 🔬 | 🧬 | 🦠 | =virus
+🫀 Heart, anatomical; organ cardiology | 🫁 Lungs; breath organ | 🧠 | 🦷 Tooth; dentist | 🦴 | 👁️ | 👂 Ear; hear | 👃 Nose; smell | 👅 Tongue; taste | 👄 Mouth; lips | 🦵 Leg; knee | 🦶 Foot | 💪 | 🩸 Drop of blood; donate | =kidneys | =neuron | =bloodcells | 🩻 X-ray; bones | 🫆 Fingerprint; identity
+⚕️ Medical sign; staff snake | =rx | =medcross
+
+# Healthcare
+🏥 Hospital; clinic | 🚑 Ambulance; emergency | 🧑‍⚕️ | 🩺 Stethoscope; doctor | 🌡️ | 🩹 Bandage; plaster wound | ❤️‍🩹 Mending heart; recover heal | =firstaid | =medcross | =heartbeat | =chart | =eyechart | =hospitalbed | =monitor
+🩼 Crutch; injury | 🦽 Wheelchair | 🦼 Power wheelchair | 🦯 White cane; blind | 🦻 Hearing aid; ear | 🦾 Artificial arm; prosthesis | 🦿 Artificial leg; prosthesis | 👓 | 😷 | 🤒 | 🤕 | 🤧 | 🤢 | 🛌 | 🤰 | 👶
+🧴 Lotion; bottle sunscreen soap | 🧼 Soap; wash clean | 🫧 Bubbles; soap | 🧻 Paper roll; toilet tissue | 🪥 Toothbrush; teeth | 🪒 Razor; shave | 🚿 Shower; wash | 🛁 Bathtub | 🧘 | 🏃 | 🏋️ | 🥗 | 💧 | 😴 | 🆘 SOS; help emergency | ♿ Wheelchair access; accessible | 🚭 No smoking | 🧑‍🦽 | 🫂
+
+# Cooking
+🧑‍🍳 | =chefhat | 🍳 Frying egg; pan breakfast cooking | =pan | =saucepan | =stockpot | 🍲 Pot of food; stew soup | 🔪 Kitchen knife; cut | =cuttingboard | =whisk | =rollingpin | =ladle | =spatula | =mixbowl | =measurecup | =scale | =grater | =mixer | =blender | =oven | =ovenmitt | =pepper | =recipecard | =toaster | =microwave
+🍴 Fork and knife; eat | 🍽️ Plate with fork and knife; dinner eat | 🥄 Spoon | 🥢 Chopsticks | 🥣 Bowl with spoon; cereal soup | 🫙 Jar; empty glass | 🧂 Salt; shaker | 🧈 Butter | 🥚 Egg | 🌾 | 🧄 | 🧅 | 🌿 | 🫒 | 🍋 | 🥛 | 🍯 Honey; pot sweet | =oliveoil | 🔥 | ⏲️ Kitchen timer; clock | 🫕 Fondue; cheese pot | 🥘 Pan of food; paella | 🫖 Teapot; tea | 🧊 Ice cube; cold | 🛒 | 🏺 Amphora; vase pottery | 🥡 Takeout box; food | 🧑‍🌾
+
+# Food
+🍞 Bread; loaf toast | 🥐 Croissant; breakfast france | 🥖 Baguette; bread | 🫓 Flatbread; naan pita | 🥨 Pretzel | 🥯 Bagel | 🥞 Pancakes; breakfast syrup | 🧇 Waffle; breakfast | 🧀 Cheese | 🍖 Meat on the bone | 🍗 Chicken leg; drumstick | 🥩 Steak; beef meat | 🥓 Bacon
+🍔 Hamburger; burger fast food | 🍟 French fries; fast food | 🍕 Pizza; slice | 🌭 Hot dog; sausage | 🥪 Sandwich; lunch | 🌮 Taco; mexican | 🌯 Burrito; wrap | 🫔 Tamale | 🥙 Stuffed pita; kebab gyros | 🧆 Falafel | 🥘 | 🍲 | 🥗 Salad; healthy green | 🍿 Popcorn; movie | 🥫 Canned food; tin
+🍝 Spaghetti; pasta italian | 🍜 Noodle soup; ramen | 🍛 Curry and rice | 🍚 Rice; bowl | 🍙 Rice ball; onigiri | 🍘 Rice cracker | 🍱 Bento box; lunch | 🍣 Sushi; fish | 🍤 Fried shrimp; tempura | 🍥 Fish cake | 🥟 Dumpling | 🥠 Fortune cookie | 🍢 Oden; skewer | 🥡 | 🍳 | 🥚 | 🦞 | 🦀 | 🦪 | 🥣 | 🥜
+
+# Fruit and vegetables
+🍎 Red apple; fruit | 🍏 Green apple; fruit | 🍐 Pear; fruit | 🍊 Tangerine; orange fruit | 🍋 Lemon; fruit sour | 🍋‍🟩 Lime; fruit | 🍌 Banana; fruit | 🍉 Watermelon; fruit | 🍇 Grapes; fruit wine | 🍓 Strawberry; fruit berry | 🫐 Blueberries; fruit berry | 🍈 Melon; fruit | 🍒 Cherries; fruit | 🍑 Peach; fruit | 🥭 Mango; fruit | 🍍 Pineapple; fruit | 🥥 Coconut; fruit | 🥝 Kiwi; fruit
+🍅 Tomato; vegetable | 🍆 Eggplant; aubergine vegetable | 🥑 Avocado; vegetable | 🥦 Broccoli; vegetable | 🥬 Leafy greens; lettuce cabbage | 🥒 Cucumber; vegetable pickle | 🌶️ Hot pepper; chili | 🫑 Bell pepper; vegetable | 🌽 Corn; maize vegetable | 🥕 Carrot; vegetable | 🫒 Olive | 🧄 Garlic | 🧅 Onion | 🥔 Potato | 🍠 Sweet potato | 🫚 Ginger; root | 🫛 Peas; vegetable | 🫘 Beans | 🥜 Peanuts; nuts | 🌰 Chestnut; nuts | 🍄‍🟫 Brown mushroom | 🫜 Beet; root vegetable radish | 🍄
+
+# Desserts
+🍰 Shortcake; cake slice strawberry | 🎂 Birthday cake; candles | 🧁 Cupcake; muffin | 🥧 Pie; apple pumpkin | 🍫 Chocolate bar; sweet | 🍬 Candy; sweet | 🍭 Lollipop; candy sweet | 🍩 Donut; doughnut | 🍪 Cookie; chocolate chip biscuit | 🍦 Soft ice cream; cone | 🍨 Ice cream; bowl sundae | 🍧 Shaved ice | 🍮 Custard; flan pudding | 🍯 | 🍡 Dango; sweet skewer | 🥮 Moon cake | 🥞 | 🧇 | 🥐
+=macaron | =popsicle | =sundae | =milkshake | =cinnamonroll | =gingerbread | =brownie | =jelly | =candycane | =layercake | 🍓 | 🍒
+
+# Drinks
+☕ Hot drink; coffee tea cup | =coffee | 🫖 | 🍵 Green tea; cup | 🧋 Bubble tea; boba | 🥤 Cup with straw; soda drink | 🧃 Juice box | 🥛 Glass of milk | 🍼 Baby bottle; milk | 🧉 Mate; drink | 🧊 | 💧 Drop; water | 🚰 Drinking water; tap | =waterbottle | =lemonade | =espresso | =milkshake
+🍺 Beer; mug | 🍻 Cheers with beer; mugs | 🍷 Wine; red glass | 🥂 Champagne glasses; cheers toast | 🍾 Champagne bottle; celebrate | 🍸 Cocktail; martini | 🍹 Tropical drink; cocktail vacation | 🍶 Sake | 🥃 Whiskey; glass | 🫗 Pouring
+
+# Architecture
+🏛️ Classical building; temple museum greek columns | =column | =arch | =dome | =floorplan | =blueprint | =dividers | 📐 | 📏 | =stairs | =truss | =beam | 🧱 | 🪟 Window | 🚪 Door | =archwindow | =skyscraper | =bridge | =suspension | =pyramid | =obelisk
+🏗️ | =crane | 🪜 | 🪵 | 🪨 | 🏰 | 🏯 | 🕌 | 🗼 | 🗽 | 🏟️ | ⛲ | 🌉 | 👷 | 🏠 | 🏢
+
+# Buildings
+🏠 House; home | 🏡 House with garden; home | 🏘️ Houses; neighborhood village | 🏚️ Old house; ruin abandoned | 🛖 Hut | =cabin | =barn | =apartments | 🏢 Office building; company work | =skyscraper | 🏬 Department store; shopping mall | 🏭 | 🏥 | 🏦 | 🏨 Hotel; vacation | 🏩 Love hotel; heart | 🏪 Convenience store; shop | 🏫 School; class | 🏤 Post office; mail
+⛪ Church; wedding | 🕌 Mosque | 🕍 Synagogue | 🛕 Hindu temple | ⛩️ Shrine; japan torii | 🕋 Kaaba | 🏰 Castle; fairy tale | 🏯 Japanese castle | 💒 Wedding chapel; marriage | 🏛️ | 🏟️ Stadium; sport arena | 🗼 Tower; tokyo eiffel | 🗽 Statue of Liberty; new york | 🗿 Stone head; moai easter island | ⛲ Fountain; park | ⛺ Tent; camping | 🎪 Circus tent | 🎡 Ferris wheel; fair | 🎢 Roller coaster; fair | 🎠 Carousel; horse fair
+=lighthouse | =windmill | =watertower | =greenhouse | =pyramid | 🏙️ City; skyline | 🌃 | 🌆 | 🪧 Placard; sign protest | 🪦 Gravestone; cemetery
+
+# Automobiles
+🚗 Red car; auto drive | 🚙 SUV; car | 🚘 Car from the front; auto | 🏎️ Race car; formula racing fast | =electriccar | 🚕 Taxi; cab | 🚖 Taxi from the front; cab | 🛻 Pickup truck | 🚐 Van; minibus | 🚚 Delivery truck; moving | 🚛 Semi truck; lorry | 🚓 Police car | 🚔 Police car from the front | 🚑 | 🚒 Fire engine; firefighter | 🚜 Tractor; farm | 🏍️ Motorcycle; bike | 🛵 Scooter
+🛞 Wheel; tire car | =steering | =speedometer | =checkengine | =sparkplug | =piston | =carbattery | =carkey | =jerrycan | =charger | =fuelgauge | =cone | =license | ⛽ | 🔧 | 🔩 | 🧰 | 🚦 Traffic light; signal | 🚥 Traffic light, flat; signal | 🛑 Stop sign; halt | 🚧 | 🅿️ Parking | 🛣️ Highway; road motorway | 🏁 | 🚨 Alarm light; police emergency siren
+
+# Transportation
+🚲 Bicycle; bike cycling | 🚴 Cycling; bike rider | 🛴 Kick scooter | 🛹 | 🚶 | 🚌 Bus | 🚍 Bus from the front | 🚎 Trolleybus | 🚏 Bus stop | 🚇 Subway; metro underground | 🚊 Tram; streetcar | 🚋 Tram car; streetcar | 🚆 Train; railway | 🚂 Steam engine; train locomotive | 🚃 Railway car; train | 🚄 High-speed train; fast | 🚅 Bullet train; shinkansen fast | 🚈 Light rail | 🚉 Station; train | 🚝 Monorail | 🚞 Mountain railway | 🚟 Suspension railway | 🚠 Cable car; mountain | 🚡 Aerial tram; gondola | 🛤️ Railway track; rails | 🛺 Auto rickshaw; tuk
+✈️ Airplane; flight travel | 🛩️ Small airplane; flight | 🛫 Take-off; departure flight | 🛬 Landing; arrival flight | 🚁 Helicopter | 🪂 Parachute | 💺 Seat; plane train | 🚀 | 🛸 Flying saucer; ufo | =hotairballoon | 🛶 Canoe; kayak | ⛵ Sailboat; sailing | 🚤 Speedboat | 🛥️ Motor boat; yacht | ⛴️ Ferry; ship | 🚢 Ship; cruise | =submarine | =container
+🚗 | 🚕 | 🚚 | 🏍️ | 🛵 | 🎫 Ticket; admission | 🧳 Suitcase; luggage travel | 🛂 Passport control | 🛃 Customs | 🛄 Baggage claim | 🛅 Left luggage | =passport | =boardingpass
+
+# Maps
+🗺️ World map; travel | =foldedmap | =mappin | =mappinblue | =mappingreen | =mapcheck | =youarehere | 📍 Round pin; place location | 📌 Pushpin; pin | 🧭 Compass; direction north | =compassrose | =northarrow | =route | =treasuremap | =scalebar | =contour | =citymap | =globe | 🌍 Earth: Europe and Africa; globe world | 🌎 Earth: Americas; globe world | 🌏 Earth: Asia and Australia; globe world | 🌐 Globe with lines; world internet | 🗾 Map of Japan | 🚩 Red flag; mark golf | 🏁 Checkered flag; finish race | =signpost
+🏠 | 🏥 | 🏫 | ⛽ | 🅿️ | 🍴 | 🏨 | ⛺ | 🏖️ | ⛰️ | 🏞️ | 🏰 | ⛲ | 🚉 | ⚓ | 🚻 | ℹ️
+
+# Navigation
+🧭 | =compassrose | =signpost | =gps | =gpsarrow | =turnleft | =turnright | =uturn | =roundabout | =merge | =straight | =crossroads | =yield | =oneway | =noentry | =speedlimit | =curve | =detour | 🛑 | 🚦 | 🛰️ | 🗺️ | =mappin | =route | =wheel | ⚓ | =buoy | =lighthouse | 🚧 | 🏁
+⬆️ Arrow up; north | ↗️ Arrow up right; northeast | ➡️ Arrow right; east | ↘️ Arrow down right; southeast | ⬇️ Arrow down; south | ↙️ Arrow down left; southwest | ⬅️ Arrow left; west | ↖️ Arrow up left; northwest | ↕️ Up and down; arrows | ↔️ Left and right; arrows | ↩️ Back; arrow return left | ↪️ Forward; arrow return right | ⤴️ Turns up; arrow | ⤵️ Turns down; arrow | 🔄 Around; arrows refresh sync | 🔃 Clockwise; arrows refresh
+
+# Scenery
+🏞️ National park; river valley | 🏔️ Snowy mountain; alps peak | ⛰️ Mountain | 🗻 Mount Fuji; mountain | 🌋 Volcano; lava eruption | 🏕️ Camping; tent forest | 🏜️ Desert; cactus | 🏝️ Desert island; palm beach | 🏖️ Beach with umbrella; vacation sand | 🌅 Sunrise over the sea; morning | 🌄 Sunrise over mountains; morning | 🌇 Sunset over buildings; evening city | 🌆 City at dusk; evening | 🏙️ | 🌃 Night with stars; city | 🌉 Bridge at night; golden gate | 🌁 Foggy; bridge mist | 🌌 Milky Way; night stars galaxy | 🌠 Shooting star; night wish | 🎑 Moon viewing; autumn grass
+=waterfall | =forest | =lake | =hills | =aurora | =meadow | =beachsunset | =snowscape | =river | =desertdunes | 🌈 | 🌊 | 🏰 | ⛲ | 🎇 Sparkler; fireworks | 🎆 Fireworks; new year
+
+# Nature
+🌱 Seedling; sprout plant grow | 🪴 Potted plant; houseplant | 🌲 Evergreen; pine fir tree | 🌳 Tree; leafy oak | 🌴 Palm tree; vacation beach | 🌵 Cactus; desert | 🌾 Grain; wheat rice field | 🌿 Herb; leaves plant | ☘️ Shamrock; clover irish | 🍀 Four-leaf clover; luck | 🍁 Maple leaf; autumn fall canada | 🍂 Fallen leaves; autumn fall | 🍃 Leaves in the wind; nature | 🪾 Bare tree; winter | 🎋 Bamboo with wishes | 🎍 Pine decoration; bamboo | 🪵 | 🪨 Rock; stone boulder | 🛘 Landslide; rocks falling | 🍄 Mushroom; toadstool | 🪺 Nest with eggs; bird | 🪹 Empty nest; bird
+🌷 Tulip; flower spring | 🌹 Rose; flower love | 🥀 Wilted rose; flower | 🪷 Lotus; flower | 🌺 Hibiscus; flower tropical | 🌸 Cherry blossom; flower spring | 🌼 Blossom; daisy flower | 🌻 Sunflower; summer flower | 🪻 Hyacinth; lavender flower | 💐 Bouquet; flowers | 💮 White flower | 🏵️ Rosette; flower | =acorn | =daisy | =wateringcan | 🪶 Bird feather | 🌰 | 🕸️ | 🦋 | 🐝 | 🐞 | 💧 | 🔥 | 🌍 | ♻️
+
+# Weather
+☀️ Sun with rays; sunny | 🌞 Sun with a face; sunny | 🌤️ Mostly sunny; cloud | ⛅ Partly cloudy; sun cloud | 🌥️ Mostly cloudy; sun | ☁️ White cloud; cloudy | 🌦️ Sun and rain; shower | 🌧️ Rain; cloud wet | ⛈️ Thunderstorm; lightning rain | 🌩️ Lightning; cloud storm | 🌨️ Snow; cloud winter | ❄️ Snowflake; winter cold | ☃️ Snowman in the snow; winter | ⛄ Snowman; winter | 🌬️ Wind; blowing | 💨 Gust; wind fast | 🌪️ Tornado; storm twister | 🌀 Cyclone; hurricane swirl | 🌫️ Fog; mist | 🌈 Rainbow in the sky | ☂️ Umbrella open; rain | ☔ Umbrella with rain; wet | 🌂 Closed umbrella; rain | 🌡️ | ⚡ | 🔥 Flame; hot fire | 💧 | 🌊 | 🧊 | 🥵 | 🥶 | =windsock
+
+# Space
+🌙 Crescent moon; night | 🌛 First quarter moon with a face | 🌜 Last quarter moon with a face | 🌝 Full moon with a face | 🌚 New moon with a face | 🌑 New moon | 🌒 Waxing crescent moon | 🌓 First quarter moon; half | 🌔 Waxing gibbous moon | 🌕 Full moon | 🌖 Waning gibbous moon | 🌗 Last quarter moon; half | 🌘 Waning crescent moon | ⭐ Yellow star; favorite | 🌟 Glowing star; shining | ✨ Sparkles; shiny new magic | 💫 Dizzy star; shooting | ☄️ Comet; space | 🪐 Ringed planet; saturn | 🌌 | 🌠 | 🌍 | 🌎 | 🌏 | 🚀 | 🛸 | 🛰️ | 🔭 | 🧑‍🚀 | 👽 | 👾 | =solarsystem | =mars | =jupiter | =blackhole | =constellation
+
+# Ocean
+🌊 Wave; sea water surf | 🏖️ | 🏝️ | ⚓ Anchor; ship harbor | =wheel | ⛵ | 🚤 | 🛥️ | 🚢 | ⛴️ | =submarine | =lighthouse | =buoy | 🛟 Life ring; rescue swim | =messagebottle | =sandcastle | =beachball | =surfboard | 🤿 Diving mask; snorkel | 🏄 Surfing; wave | 🏊 Swimming; swim pool | 🚣 Rowing; boat | 🤽 Water polo | 🎣 Fishing; rod fish | 🧜 | 🪣 Bucket; pail | ⛱️ Beach umbrella; sun | 🩱 Swimsuit | 🩳 Shorts; swim | 🩴 Sandal; flip flop beach | 😎 | 🧴 | 🍹 | 🌅 | 🏴‍☠️ Pirate flag; skull | 🪎 Treasure chest; gold pirate | 🔱 Trident; neptune | 🛳️ Passenger ship; cruise | =seaweed | 🪸 | 🐚 | =starfish
+
+# Sea animals
+🐳 Spouting whale; sea | 🐋 Whale; sea humpback | 🐬 Dolphin; sea | 🫍 Orca; killer whale sea | 🦈 Shark; sea | 🐟 Fish; sea | 🐠 Tropical fish; aquarium | 🐡 Blowfish; puffer | 🐙 Octopus; sea | 🦑 Squid; sea | 🪼 Jellyfish; sea | 🦀 Crab; sea | 🦞 Lobster; sea | 🦐 Shrimp; prawn sea | 🦪 Oyster; pearl | 🐚 Spiral shell; seashell beach | =shell | =starfish | =seaurchin | 🪸 Coral; reef | 🦭 Seal; sea lion | 🦦 Otter | 🐢 Turtle; tortoise | 🐧 Penguin; bird ice | 🐊 | 🎣 | 🦢
+
+# Pets
+🐶 Dog face; puppy pet | 🐕 Dog; pet | 🦮 Guide dog; pet | 🐕‍🦺 Service dog; pet | 🐩 Poodle; dog pet | 🐱 Cat face; kitten pet | 🐈 Cat; pet | 🐈‍⬛ Black cat; pet halloween | 🐰 Rabbit face; bunny pet easter | 🐇 Rabbit; bunny pet | 🐹 Hamster; pet | 🐭 Mouse face; pet | 🐁 White mouse; pet | 🐦 Bird; pet | 🦜 Parrot; bird pet | 🐠 | =fishbowl | 🐢 | 🦎 Lizard; gecko pet | 🐍 Snake; pet | 🐴 | 🐥 | 🐸
+🐾 Paw prints; dog cat | =paw | 🦴 | =petbowl | =doghouse | =collar | =birdcage | =dogtag | 🧶 Ball of yarn; knit wool cat | 🐟 | 🪮 Comb; hair | 💩 | 🎾 | 🩺 | ❤️
+
+# Animals
+🦁 Lion; wild | 🐯 Tiger face; wild | 🐅 Tiger; wild | 🐆 Leopard; wild | 🐘 Elephant; wild | 🦣 Mammoth; ice age | 🦏 Rhino; wild | 🦛 Hippo; wild | 🦒 Giraffe; wild | 🦓 Zebra; stripes | 🐪 Camel; desert | 🐫 Camel with two humps; desert | 🦘 Kangaroo; australia | 🐨 Koala; australia | 🐼 Panda; bear china | 🐻 Bear; brown | 🐻‍❄️ Polar bear; ice | 🦊 Fox | 🐺 Wolf | 🦝 Raccoon | 🐗 Wild boar | 🦌 Deer; stag | 🫎 Moose; elk | 🦬 Bison; buffalo | 🐵 Monkey face | 🐒 Monkey | 🦍 Gorilla; ape | 🦧 Orangutan; ape | 🦥 Sloth; slow | 🦨 Skunk | 🦡 Badger | 🦫 Beaver | 🦦 | 🦔 Hedgehog | 🐿️ Squirrel; chipmunk | 🐀 Rat
+🐴 Horse face | 🐎 Horse; gallop riding | 🫏 Donkey | 🦄 Unicorn; magic | 🐮 Cow face; farm | 🐄 Cow; farm milk | 🐂 Ox; bull farm | 🐃 Water buffalo | 🐷 Pig face; farm | 🐖 Pig; farm | 🐽 Pig nose | 🐑 Sheep; wool farm | 🐏 Ram; farm | 🐐 Goat; farm | 🦙 Llama; alpaca | 🐸 Frog | 🐊 Crocodile; alligator | 🐲 Dragon face | 🐉 Dragon | 🦖 | 🦕 | 🦇 Bat; night halloween | 🫈 Hairy creature; bigfoot
+
+# Birds and insects
+🐔 Chicken; hen farm | 🐓 Rooster; farm | 🐣 Hatching chick; easter egg | 🐤 Chick | 🐥 Chick from the front | 🐦‍⬛ Blackbird; crow raven | 🕊️ Dove; peace | 🦅 Eagle; bird | 🦆 Duck; bird | 🦢 Swan; bird | 🪿 Goose; bird | 🦉 Owl; night wise | 🦤 Dodo; bird | 🦩 Flamingo; pink bird | 🦚 Peacock; bird | 🦜 | 🐧 | 🦃 Turkey; thanksgiving | 🐦‍🔥 Phoenix; fire bird | 🪽 Wing; fly angel | 🪶 | 🪺
+🦋 Butterfly; insect | 🐝 Bee; honey insect | 🐞 Ladybug; ladybird insect luck | 🐛 Caterpillar; bug insect | 🐜 Ant; insect | 🪲 Beetle; insect | 🪳 Cockroach; insect | 🦗 Cricket; grasshopper insect | 🕷️ Spider | 🕸️ Spider web | 🦂 Scorpion | 🦟 Mosquito; insect | 🪰 Fly; insect | 🪱 Worm; earth | 🐌 Snail; slow | =dragonfly | =beehive
+
+# Finance
+💰 Money bag; dollar rich | 💵 Dollar bills; money cash | 💶 Euro bills; money cash | 💷 Pound bills; money cash | 💴 Yen bills; money cash | 💸 Money with wings; spend expense | 🪙 Coin; money gold | =coins | =goldbars | =piggybank | =safe | =wallet | =cheque | 💳 Credit card; pay bank | 🧾 Receipt; bill pay | 🏦 Bank; money | 🏧 ATM; cash | 🤑 | 💲 Dollar sign; money | 💱 Currency exchange; money | =dollarcoin | =eurocoin | =poundcoin | =yencoin | =bitcoin | =percent | =calculator | =invoice | =contract | =budgetpie | =moneygrowth | =loanhouse | =taxform | =creditscore | =insurance
+⚖️ | 💼 Briefcase; business work | 📊 | 📈 | 📉 | 🤝 | 🧮 | 💎 Gem; diamond jewel | 🏠 | 📅 | 🔒 | 👛 Purse; money | 🐖
+🛡️ Shield; protection insurance
+
+# Stocks
+📈 Chart going up; stocks growth profit | 📉 Chart going down; stocks loss | 📊 Bar chart; statistics | 💹 Chart with yen; market | =candles | =candleup | =candledown | =bullmarket | =bearmarket | =ticker | =stockup | =stockdown | =linechart | =areachart | =piechart | =barsup | =barsdown | =portfolio | =openingbell | =tradescreen | =certificate | =dividend | =volume | =globalmarket
+=w-buy | =w-sell | =w-holdit | =w-bullish | =w-bearish | =w-profit | =w-loss | 🐂 | 🐻 | 💰 | 💎 | 🚀 | 🌕 | 🎯 | 🏦 | 💼 | 📰 | ⏰ | 🔔 | 🧮 | 🤝 | 🧑‍💼 | =coins | =goldbars | =bitcoin
+
+# Office
+📄 Page; document paper | 📃 Page with a curl; document | 📑 Marked pages; document | 📝 Memo; note write pencil | 📋 Clipboard; list | 📁 Folder; file | 📂 Open folder; file | 🗂️ Card dividers; file | 🗃️ Card box; file | 🗄️ File cabinet | 🗑️ Wastebasket; trash delete | 📎 Paperclip; attach | 🖇️ Linked paperclips | 📌 | 📍 | ✂️ Scissors; cut | 🖊️ Pen; write | 🖋️ Fountain pen; write sign | ✒️ Nib; pen write | ✏️ Pencil; write | 🖍️ Crayon; color | 🖌️ Paintbrush | 🗒️ Spiral notepad; note | 📇 Card index; contacts | 📊 | 📈 | 💼 | 🏢 | 🗳️ Ballot box; vote
+✉️ Envelope; mail letter | 📧 E-mail; mail | 📨 Incoming mail; letter | 📩 Mail with an arrow; letter send | 📤 Outbox; send | 📥 Inbox; receive | 📦 Package; parcel box delivery | 📫 Mailbox; post | 📬 Mailbox with mail; post | 📮 Postbox; mail | 🏷️ Label; tag price | 🔖 Bookmark | 🧷 Safety pin | 🪪 ID card; identity license | 📛 Name badge | 📰 Newspaper; news | 🗞️ Rolled newspaper; news | 📜 Scroll; old document | 📞 | 🔍 Magnifying glass; search find | 🔎 Magnifying glass to the right; search find | 🔒 Locked; lock safe | 🔓 Unlocked; lock open | 🔐 Locked with key; safe password | 🔑 Key; lock | 🗝️ Old key; lock | =stickynote | =checklist | =folderdone
+🔏 Locked with a pen; sign | 📪 Closed mailbox; mail | 📭 Open mailbox; mail empty | 📯 Post horn; mail
+
+# School
+🏫 | 🎓 Graduation cap; university degree | 🎒 School backpack; bag | 📚 Books; read study library | 📖 Open book; read | 📕 Red book; read | 📗 Green book; read | 📘 Blue book; read | 📙 Orange book; read | 📓 Notebook; write | 📔 Decorated notebook; journal diary | 📒 Ledger; notebook | 📝 | ✏️ | 🖍️ | 📏 | 📐 | ✂️ | 🧮 | 🔬 | 🌍 | 🧑‍🏫 | 🧑‍🎓 | 🏆 | 🥇 | 💯 100 points; perfect score | 🅰️ A; grade letter | 🔠 Capital letters; abc | 🔤 Letters; abc | 🔢 Numbers; 123 | 🎨 | 🎵 | ⚽ | 🍎 | 🚌 | 🧑‍💻 | 🤓 | 🧠 | =chalkboard | =eraser | =globe | =diploma | =abcblocks
+
+# Computers
+💻 Laptop; computer | 🖥️ Desktop computer; screen monitor | ⌨️ Keyboard; type | 🖱️ Computer mouse; click | 🖨️ Printer; print paper | 💾 Floppy disk; save | 💿 CD; disc | 📀 DVD; disc | 💽 Minidisc | 📱 Phone; mobile smartphone | 📲 Phone with an arrow; call app | ☎️ Old telephone; call | 📞 Receiver; phone call | 📟 Pager | 📠 Fax | 📷 Camera; photo | 📸 Camera with flash; photo | 📹 Video camera; film | 🎥 Movie camera; film | 📺 Television; tv | 📻 Radio; music news | 🎙️ Studio microphone; podcast | ⏯️ Play or pause | 🔌 | 🔋 | 💡 | 🔦 Flashlight; torch light | 🕹️ Joystick; game | 🎮 | 🛜 Wi-Fi; wireless internet | 📶 Signal bars; reception | 🌐 | 🤖 | 🧑‍💻 | 🔒 | 🔑 | ⚙️ | 🐛 | =chip | =server | =cloudsave | =code | =terminal | =database | =usbstick | =window | =smartwatch | =tablet
+📼 Video tape; vhs | 📳 Vibration mode; phone | 📴 Phone off | 🔆 Bright; sun screen | ⏏️ Eject
+
+# Home
+🏠 | 🏡 | 🛋️ Couch and lamp; living room sofa | 🪑 Chair; seat | 🛏️ Bed; sleep bedroom | 🚪 | 🪟 | 🪞 Mirror | 🚽 Toilet; bathroom | 🚿 | 🛁 | 🪠 Plunger; plumber | 🧹 Broom; sweep clean | 🧺 Basket; laundry | 🧼 | 🪣 | 🧽 Sponge; clean wash | 🧻 | 🪥 | 🧴 | 🫧 | 🛒 Shopping cart; supermarket | 🛍️ Shopping bags; gift | 🗑️ | 🔑 | 🕯️ Candle; light | 💡 | 🪔 Oil lamp; diwali | 🖼️ Framed picture; art | 🧸 Teddy bear; toy | 🪆 Nesting dolls; toy | 🪴 | 🔥 | 🚰 | 🧯 | 🪤 Mousetrap | 🧵 Thread; sew | 🪡 Needle; sew | 🪢 Knot; rope | 🪭 Folding fan | 📺 | ☎️ | =washer | =fridge | =lamp
+
+# Sports
+⚽ Soccer ball; football | 🏀 Basketball | 🏈 American football | ⚾ Baseball | 🥎 Softball | 🎾 Tennis ball | 🏐 Volleyball | 🏉 Rugby ball | 🥏 Flying disc; frisbee | 🎱 Billiards; pool eight ball | 🏓 Table tennis; ping pong | 🏸 Badminton | 🏒 Ice hockey | 🏑 Field hockey | 🥍 Lacrosse | 🏏 Cricket bat; sport | 🥅 Goal; net | ⛳ Golf hole; flag | 🏹 Bow and arrow; archery | 🥊 Boxing glove | 🥋 Martial arts; judo karate | 🎽 Running shirt; marathon | 🛹 Skateboard | 🛼 Roller skate | 🛷 Sled; winter | ⛸️ Ice skate; winter | 🥌 Curling stone | 🎿 Skis; winter | 🎳 Bowling
+⛷️ Skier; winter | 🏂 Snowboarder; winter | 🏋️ Weightlifting; gym fitness | 🤸 Cartwheel; gymnastics | ⛹️ Dribbling; basketball | 🤾 Handball | 🏌️ Golfer; golf | 🏇 Horse racing; jockey | 🧗 Climbing; mountain | 🚵 Mountain biking | 🚴 | 🏄 | 🏊 | 🤼 Wrestling | 🤺 Fencing; sword | 🤹 Juggling; balls | 🏆 Gold trophy; winner cup | 🥇 Gold medal; first winner | 🥈 Silver medal; second | 🥉 Bronze medal; third | 🏅 Sports medal; winner | 🎖️ Military medal | 🏁 | 🎯 Bullseye; target goal darts | =dumbbell | =whistle | =scoreboard | =kettlebell | =podium
+
+# Music and art
+🎵 Music note; song | 🎶 Music notes; song | 🎼 Sheet music; score | 🎤 Microphone; sing karaoke | 🎧 Headphones; listen | 🎷 Saxophone | 🎺 Trumpet | 🪗 Accordion | 🎸 Guitar; rock | 🎹 Piano keys; keyboard | 🎻 Violin | 🪕 Banjo | 🥁 Drum | 🪘 Long drum | 🪇 Maracas | 🪈 Flute | 🪉 Harp | 🪊 Trombone | 📻 | 💿 | 🔊 Loud; sound speaker volume | 🔈 Speaker; sound | 🔇 Muted; sound off | 🔔 Bell; ring reminder | 🔕 Bell off; quiet
+🎨 Palette; paint art color | 🖌️ | 🖼️ | 🎭 Theater masks; drama comedy | 🎬 Clapper board; movie film | 🎞️ Film strip; movie | 📽️ Film projector; movie cinema | 🎟️ Admission tickets | 📸 | 🩰 Ballet shoes; dance | 💃 | 🕺 | 🧵 | 🧶 | 🏺 | =vinyl | =easel | =metronome
+
+# Games and toys
+🎮 Game controller; video game | 🕹️ | 👾 | 🎲 Die; dice game | ♟️ Chess pawn | 🧩 Puzzle piece; jigsaw | 🃏 Joker; cards | ♠️ Spade; cards | ♥️ Heart suit; cards | ♦️ Diamond suit; cards | ♣️ Club; cards | 🀄 Mahjong tile | 🎴 Flower cards | 🎰 Slot machine; casino luck | 🎯 | 🎱 | 🎳 | 🪀 Yo-yo; toy | 🪁 Kite; toy wind | 🔫 Water pistol; toy | 🧸 | 🪆 | 🪅 Piñata; party | 🎈 | 🛝 Playground slide | 🎠 | 🎡 | 🎢 | 🪄 Magic wand; trick | 🔮 Crystal ball; future | 🎣 | 🤹 | =blocks | =paperplane
+🪃 Boomerang | 💣 Bomb; explosion | ⚔️ Crossed swords; fight | 🗡️ Dagger; knife
+
+# Parties and holidays
+🎉 Party popper; celebrate tada | 🎊 Confetti ball; celebrate | 🎈 Red balloon; party birthday | 🎂 | 🎁 Wrapped present; gift birthday | 🎀 Ribbon; bow | 🥳 | 🍾 | 🥂 | 🎆 | 🎇 | 🧨 Firecracker; dynamite | ✨ | 🪅 | 🪩 Disco ball; party dance | 🎟️ | 💌 Love letter; valentine | 💝 Heart with a ribbon; valentine | 💍 Ring; wedding engagement | 💒 | 👰 | 🤵 | 🌹
+🎄 Christmas tree; xmas | 🎅 | 🤶 | 🦌 | ⛄ | ❄️ | 🔔 | 🕯️ | 🧦 | =candycane | =ornament | =wreath | =gingerbread | 🎃 Jack-o'-lantern; halloween pumpkin | 👻 | 🦇 | 🕷️ | 🧛 | 💀 | 🍬 | 🐰 | 🐣 | =easteregg | 🦃 | 🥧 | 🍁 | ☘️ | 🍀 | 🪔 | 🕎 Menorah; hanukkah | 🌙 | 🏮 Red lantern; chinese new year | 🧧 Red envelope; chinese new year | 🎎 Dolls; japan | 🎏 Carp streamers; japan | 🎐 Wind chime | 🎗️ Ribbon loop; reminder awareness | =partyhat | =bunting
+⚰️ Coffin; halloween | ☠️ Skull and bones; danger poison
+
+# Clothes
+👕 T-shirt; clothes | 👔 Shirt and tie; clothes work | 👖 Jeans; pants trousers | 👗 Dress; clothes | 👚 Blouse; clothes | 👘 Kimono; japan | 🥻 Sari; india | 🧥 Coat; jacket winter | 🥼 | 🦺 Safety vest; high visibility | 🧣 Scarf; winter | 🧤 Gloves; winter | 🧦 Socks | 🩳 | 🩱 | 👙 Bikini; swim | 🩲 Briefs; underwear | 👞 Shoe; man | 👟 Sneaker; running shoe | 🥾 Hiking boot | 🥿 Flat shoe | 👠 High heel; shoe | 👡 Woman's sandal; shoe | 👢 Boot; woman | 🩴 | 🩰
+🎩 Top hat; elegant | 👒 Sun hat; summer | 🧢 Cap; baseball | ⛑️ Rescue helmet; white cross | 🪖 Military helmet | 👑 Golden crown; king queen | 💄 Lipstick; makeup | 💍 | 💎 | 📿 Beads; necklace prayer | 👓 Glasses; read | 🕶️ Dark glasses; sun | 🥽 | 👛 | 👜 Handbag; purse | 👝 Pouch; clutch bag | 🎒 | 🧳 | 🌂 | ⌚ | =hanger | =beanie | =button
+
+# Time and calendar
+📅 Calendar; date | 📆 Tear-off calendar; date | 🗓️ Spiral calendar; date plan | ⌚ Wristwatch; time | ⏰ Alarm clock; time wake | ⏱️ Stopwatch; time | ⏲️ | 🕰️ Mantel clock; time | ⏳ Hourglass; time wait | ⌛ Hourglass done; time | =monday | =tuesday | =wednesday | =thursday | =friday | =saturday | =sunday
+🕛 Twelve o'clock; time 12 | 🕐 One o'clock; time 1 | 🕑 Two o'clock; time 2 | 🕒 Three o'clock; time 3 | 🕓 Four o'clock; time 4 | 🕔 Five o'clock; time 5 | 🕕 Six o'clock; time 6 | 🕖 Seven o'clock; time 7 | 🕗 Eight o'clock; time 8 | 🕘 Nine o'clock; time 9 | 🕙 Ten o'clock; time 10 | 🕚 Eleven o'clock; time 11 | =w-today | =w-tomorrow | =w-thisweek | =w-weekend | =w-now | =w-later | 🔜 Soon; arrow | 🔚 End; arrow | 🌅 | 🌙
+🕧 Half past twelve; time | 🕜 Half past one; time | 🕝 Half past two; time | 🕞 Half past three; time | 🕟 Half past four; time | 🕠 Half past five; time | 🕡 Half past six; time | 🕢 Half past seven; time | 🕣 Half past eight; time | 🕤 Half past nine; time | 🕥 Half past ten; time | 🕦 Half past eleven; time
+=month-* | =day-*
+
+# Hearts
+❤️ Red heart; love | 🩷 Pink heart; love | 🧡 Orange heart; love | 💛 Yellow heart; love | 💚 Green heart; love | 💙 Blue heart; love | 🩵 Light blue heart; love | 💜 Purple heart; love | 🤎 Brown heart; love | 🖤 Black heart | 🩶 Gray heart | 🤍 White heart; love | 💔 Broken heart; sad | ❤️‍🔥 Heart on fire; love | ❤️‍🩹 | ❣️ Heart exclamation; love | 💕 Two hearts; love | 💞 Revolving hearts; love | 💓 Beating heart; love | 💗 Growing heart; love | 💖 Sparkling heart; love | 💘 Heart with an arrow; cupid love | 💝 | 💟 Heart on purple; love | 💌 | 💋 Kiss mark; lips | 🫶 | 🥰 | 😍 | 💑 | 🌹
+
+# Signs
+✅ Green check box; done yes | ☑️ Check box; done | ✔️ Tick; check done yes | ❌ Red cross; no wrong delete | ❎ Cross box; no | ❗ Exclamation mark; important | ❓ Question mark; why | ❕ White exclamation mark | ❔ White question mark | ‼️ Double exclamation; important | ⁉️ Really; exclamation question | ⚠️ Warning triangle; caution danger | 🚫 Forbidden; not allowed no | ⛔ No entry; stop | 🔞 Adults only | 📵 No phones | 🚯 No litter | 🚳 No bicycles | 🚷 No pedestrians | 🚱 Not drinking water | ♻️ Recycling; environment green | ℹ️ Information; info | 🚻 Restrooms; toilet | 🚹 Men; toilet | 🚺 Women; toilet | 🚼 Baby room | 🚾 WC; toilet | ♿ | 🚮 Litter bin; trash
+0️⃣ Zero; number 0 | 1️⃣ One; number 1 | 2️⃣ Two; number 2 | 3️⃣ Three; number 3 | 4️⃣ Four; number 4 | 5️⃣ Five; number 5 | 6️⃣ Six; number 6 | 7️⃣ Seven; number 7 | 8️⃣ Eight; number 8 | 9️⃣ Nine; number 9 | 🔟 Ten; number 10 | #️⃣ Number sign; hash | *️⃣ Asterisk; star | 🅰️ | 🅱️ B; letter | 🆎 AB | 🅾️ O; letter | 🆕 NEW button | 🆓 FREE button | 🆗 OK button | 🆙 UP button | 🆒 COOL button | 🆘 | 🆔 ID button; identity | 🆚 VS; versus against | 🔝 Top; arrow up | 🔙 Back arrow | 🔛 On; arrow
+🔴 Red circle; dot | 🟠 Orange circle; dot | 🟡 Yellow circle; dot | 🟢 Green circle; dot | 🔵 Blue circle; dot | 🟣 Purple circle; dot | 🟤 Brown circle; dot | ⚫ Black circle; dot | ⚪ White circle; dot | 🟥 Red square | 🟧 Orange square | 🟨 Yellow square | 🟩 Green square | 🟦 Blue square | 🟪 Purple square | 🟫 Brown square | ⬛ Black square | ⬜ White square | 🔶 Orange diamond | 🔷 Blue diamond | 🔺 Red triangle; up | 🔻 Red triangle down
+💬 Speech bubble; comment talk | 🗨️ Speech bubble to the left; comment | 💭 Thought bubble; think | 🗯️ Angry bubble | 📢 Loudspeaker; announce | 📣 Megaphone; announce cheer | 💥 Bang; explosion boom | 💢 Anger | 💦 Splash; sweat water | 💤 Zzz; sleep | 🔰 Beginner | ▶️ Play | ⏸️ Pause | ⏹️ Stop button | ⏺️ Record | ⏭️ Next track | ⏮️ Previous track | 🔁 Repeat; arrows | 🔀 Shuffle; arrows | 🏳️ White flag; surrender | 🏴 Black flag | 🎌 Crossed flags; japan | 🏳️‍🌈 Rainbow flag; pride | ☮️ Peace | ☯️ Yin and yang; balance | ✝️ Cross; christian | ✡️ Star of David; jewish | ☪️ Star and crescent; islam | 🕉️ Om; hindu | ☸️ Wheel of dharma; buddhist | ♈ Aries; zodiac | ♉ Taurus; zodiac | ♊ Gemini; zodiac | ♋ Cancer; zodiac | ♌ Leo; zodiac | ♍ Virgo; zodiac | ♎ Libra; zodiac | ♏ Scorpio; zodiac | ♐ Sagittarius; zodiac | ♑ Capricorn; zodiac | ♒ Aquarius; zodiac | ♓ Pisces; zodiac
+🚸 Children crossing; school | 🛗 Elevator; lift | 🎦 Cinema; movie | ♨️ Hot springs; steam | ⭕ Red ring; circle | 🔘 Radio button; dot | 💠 Blue diamond with a dot | ✳️ Green asterisk | ✴️ Orange star sign | ❇️ Green sparkle | ⚜️ Fleur-de-lis; lily | 🧿 Blue eye; amulet luck | 🪬 Hamsa; hand luck | 🪯 Khanda; sikh | ♀️ Female; woman | ♂️ Male; man | ™️ Trademark | ⏩ Fast forward | ⏪ Rewind | 🫯 Fight cloud; comic | 🫟 Splatter; paint
+
+# Letters and numbers
+=letter-* | 0️⃣ | 1️⃣ | 2️⃣ | 3️⃣ | 4️⃣ | 5️⃣ | 6️⃣ | 7️⃣ | 8️⃣ | 9️⃣ | 🔟 | #️⃣ | *️⃣ | 🔠 | 🔤 | 🔢

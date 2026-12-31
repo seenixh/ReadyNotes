@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ReadyNotes/ReadyNotes.csproj" />
+  <Project Path="tests/ReadyNotes.Tests/ReadyNotes.Tests.csproj" />
+</Solution>

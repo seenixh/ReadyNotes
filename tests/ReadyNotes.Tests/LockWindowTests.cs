@@ -291,7 +291,7 @@ public class LockWindowTests
         Menu(app, own, "Change the password..."); Assert.Equal(1, told);
         // Pictures of files that are opened in it are sealed too
         byte[] picture = [.. FakeImages.Dot, .. "nobody else"u8];
-        new BinderImages(app.Store, own).Add(picture); app.Store.Flush();
+        new BinderImages(app.Store, own.Id).Add(picture); app.Store.Flush();
         Assert.DoesNotContain("nobody else", string.Concat(Directory.GetFiles(app.Temp.Folder, "notes.db*").Select(f => { using var s = new FileStream(f, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete); using var r = new StreamReader(s, Encoding.Latin1); return r.ReadToEnd(); })));
     });
 

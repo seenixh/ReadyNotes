@@ -16,8 +16,8 @@ public sealed class TaskbarMenu
     /// <summary>In front of the ID of a note that is to be opened.</summary>
     public const string OpenNote = "--note";
     public const int Most = 10;
-    /// <summary>The app's icon in a file of its own, as Windows doesn't notice another icon in a file that it knows. Another icon needs another name.</summary>
-    public const string IconFile = "quill.ico";
+    /// <summary>The icon beside each note: a written page. Windows doesn't notice another icon in a file that it knows, so another icon needs another name.</summary>
+    public const string NoteIcon = "page.ico";
 
     /// <summary>A line of the menu.</summary>
     public sealed record Entry(string Id, string Title, string About);
@@ -79,7 +79,7 @@ public sealed class TaskbarMenu
     private static List<string> Write(IReadOnlyList<Entry> entries)
     {
         var exe = Environment.ProcessPath!;
-        var icon = Path.Combine(AppContext.BaseDirectory, IconFile);
+        var icon = Path.Combine(AppContext.BaseDirectory, NoteIcon);
         if (!File.Exists(icon)) icon = exe;
         var from = AppPaths.IsTestCopy ? $"--data-dir \"{AppPaths.Data}\" " : "";
         var gone = new List<string>();

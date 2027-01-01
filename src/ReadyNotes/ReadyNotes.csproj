@@ -19,7 +19,7 @@
     <Authors>seenixh</Authors>
     <RepositoryUrl>https://github.com/seenixh/ReadyNotes</RepositoryUrl>
     <!-- The release version. The installer reads it too; bump it for every release. -->
-    <Version>1.17.0</Version>
+    <Version>1.18.1</Version>
     <PlatformTarget>x64</PlatformTarget>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
@@ -46,8 +46,9 @@
     <EmbeddedResource Include="Documents\Stickers.txt" LogicalName="Stickers.txt" />
     <Resource Include="Assets\app.ico" />
     <Resource Include="Assets\app.png" />
-    <!-- For the shortcuts and the menu of the taskbar icon. With another icon it needs another name: see installer\ReadyNotes.iss. -->
+    <!-- For the shortcuts, and for the notes in the menu of the taskbar icon. With another icon each needs another name: see installer\ReadyNotes.iss. -->
     <None Include="Assets\app.ico" Link="quill.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="Assets\page.ico" Link="page.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

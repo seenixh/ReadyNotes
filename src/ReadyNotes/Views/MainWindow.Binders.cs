@@ -37,7 +37,7 @@ public partial class MainWindow
 
     private (string? Name, string? Color) AskInWindow(Binder? b)
     {
-        var w = new BinderWindow(b?.Name ?? "", b == null ? Workspace.Colors.FirstOrDefault(c => _work.Binders.All(x => x.Color != c)) : b.Color, b == null) { Owner = this };
+        var w = new BinderWindow(b?.Name ?? "", b == null ? ColorForBinder() : b.Color, b == null) { Owner = this };
         return w.ShowDialog() == true ? (w.BinderName, w.Color) : (null, null);
     }
 

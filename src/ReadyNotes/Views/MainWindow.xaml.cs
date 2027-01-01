@@ -40,6 +40,7 @@ public partial class MainWindow : Window
         Sure = (title, text, yes) => Dialogs.Confirm(this, title, text, yes);
         AskBinder = AskInWindow;
         AskName = (title, text, value) => Dialogs.Ask(this, title, text, value);
+        AskFolders = w => { w.Owner = this; w.ShowDialog(); };
         AskWhere = (files, tab) => new BringInWindow(files, tab) { Owner = this } is var w && w.ShowDialog() == true ? w.Choice : BringIn.Cancel;
         AskNote = AskNoteInWindow;
         AskUnlock = AskUnlockInWindow;

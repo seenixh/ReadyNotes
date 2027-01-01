@@ -353,25 +353,57 @@ public sealed partial class NoteStore : INoteImages, IDisposable
     {
         var (id, by, key) = (n.Id, n.BinderId, KeyOf(n.BinderId));
         if (key == null) by = null;
-        (string, object?)[] values = [.. Values(n), ("$title", n.CustomTitle == null ? null : SealWith(key, n.CustomTitle)), ("$sealed", by)];
+        var values = Values(n, by, key);
         Do(db =>
         {
             using var t = db.BeginTransaction();
             bool closed = Seals(db, id, by, key);
-            Command(db, """
-                INSERT INTO notes(id, profile, title, color, pinned, created, modified, tab, caret, scroll, archived, deleted, folder, list_order, sealed) VALUES($id, $profile, $title, $color, $pinned, $created, $modified, $tab, $caret, $scroll, $archived, $deleted, $folder, $order, $sealed)
-                ON CONFLICT(id) DO UPDATE SET profile=$profile, title=$title, color=$color, pinned=$pinned, tab=$tab, caret=$caret, scroll=$scroll, archived=$archived, deleted=$deleted, folder=$folder, list_order=$order
-                """, values).ExecuteNonQuery();
+            WriteNote(db, values);
             t.Commit();
             if (closed) Sweep(db, whole: false);
         });
     }
 
+    private static void WriteNote(SqliteConnection db, (string, object?)[] values) =>
+        Command(db, """
+            INSERT INTO notes(id, profile, title, color, pinned, created, modified, tab, caret, scroll, archived, deleted, folder, list_order, sealed) VALUES($id, $profile, $title, $color, $pinned, $created, $modified, $tab, $caret, $scroll, $archived, $deleted, $folder, $order, $sealed)
+            ON CONFLICT(id) DO UPDATE SET profile=$profile, title=$title, color=$color, pinned=$pinned, tab=$tab, caret=$caret, scroll=$scroll, archived=$archived, deleted=$deleted, folder=$folder, list_order=$order
+            """, values).ExecuteNonQuery();
+
+    /// <summary>
+    /// Adds many new notes with their contents in one step: each by itself would take the disk several milliseconds. When that
+    /// doesn't work they go in one by one, which tries again until each is written.
+    /// </summary>
+    public void AddNotes(IReadOnlyList<(Note Note, string Doc)> notes)
+    {
+        var all = notes.Select(n => { var key = KeyOf(n.Note.BinderId); return (n.Note.Id, Values: Values(n.Note, key == null ? null : n.Note.BinderId, key), By: key == null ? null : n.Note.BinderId, Key: key, n.Doc, n.Note.Text, n.Note.AutoTitle); }).ToList();
+        Do(db =>
+        {
+            try
+            {
+                using var t = db.BeginTransaction();
+                foreach (var n in all)
+                {
+                    WriteNote(db, n.Values);
+                    BringPictures(db, n.Doc, n.By, n.Key, settled: true);
+                    Command(db, "UPDATE notes SET doc=$doc, text=$text, auto_title=$title WHERE id=$id", ("$doc", SealWith(n.Key, n.Doc)), ("$text", SealWith(n.Key, n.Text)), ("$title", SealWith(n.Key, n.AutoTitle)), ("$id", n.Id)).ExecuteNonQuery();
+                }
+                t.Commit();
+            }
+            catch (Exception e)
+            {
+                Log.Error("Notes couldn't be added in one step; trying one by one", e);
+                foreach (var (note, doc) in notes) { SaveNote(note); SaveContent(note, doc); }
+            }
+        });
+    }
+
     public void SaveNotes(IEnumerable<Note> notes) { foreach (var n in notes) SaveNote(n); }
 
-    private static (string, object?)[] Values(Note n) =>
+    private static (string, object?)[] Values(Note n, string? by, byte[]? key) =>
         [("$id", n.Id), ("$profile", n.BinderId), ("$color", n.Color), ("$pinned", n.Pinned ? 1 : 0), ("$created", Time(n.Created)), ("$modified", Time(n.Modified)),
-         ("$tab", n.Tab), ("$caret", n.Caret), ("$scroll", double.IsFinite(n.Scroll) ? n.Scroll : 0), ("$archived", n.Archived is { } a ? Time(a) : null), ("$deleted", n.Deleted is { } d ? Time(d) : null), ("$folder", n.FolderId), ("$order", n.Order)];
+         ("$tab", n.Tab), ("$caret", n.Caret), ("$scroll", double.IsFinite(n.Scroll) ? n.Scroll : 0), ("$archived", n.Archived is { } a ? Time(a) : null), ("$deleted", n.Deleted is { } d ? Time(d) : null), ("$folder", n.FolderId), ("$order", n.Order),
+         ("$title", n.CustomTitle == null ? null : SealWith(key, n.CustomTitle)), ("$sealed", by)];
 
     /// <summary>Deletes notes for good, with their versions.</summary>
     public void Remove(IEnumerable<string> ids)

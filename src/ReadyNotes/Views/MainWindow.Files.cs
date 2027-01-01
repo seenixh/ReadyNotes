@@ -17,6 +17,9 @@ public partial class MainWindow
     /// <summary>Asks where the text of dropped or pasted files goes. (Tests answer it themselves.)</summary>
     public Func<IReadOnlyList<string>, string, BringIn> AskWhere { get; set; }
 
+    /// <summary>Shows the question where the files of dropped or pasted folders go. (Tests answer it themselves.)</summary>
+    public Action<FolderWindow> AskFolders { get; set; }
+
     private void StartFiles()
     {
         PreviewDragOver += (_, e) => { if (e.Data.GetDataPresent(DataFormats.FileDrop)) { e.Effects = DragDropEffects.Copy; e.Handled = true; } };
@@ -57,7 +60,15 @@ public partial class MainWindow
     /// <summary>Takes in files that were dropped or pasted. Pictures go into the note; for text the user picks between this tab and tabs of their own.</summary>
     public void BringInFiles(IReadOnlyList<string> files)
     {
-        var texts = files.Where(f => !IsPicture(f) && !Directory.Exists(f)).ToList();
+        var folders = files.Where(Directory.Exists).ToList();
+        if (folders.Count > 0)
+        {
+            files = [.. files.Except(folders)];
+            if (files.Count > 0) BringInFiles(files);
+            BringInFolders(folders);
+            return;
+        }
+        var texts = files.Where(f => !IsPicture(f)).ToList();
         if (Writable == null && !Unlocks(_work.Binder)) return;
         var pictures = files.Where(IsPicture).ToList();
         if (pictures.Count > 0)
@@ -72,25 +83,92 @@ public partial class MainWindow
         else if (where == BringIn.ThisTab) AddToNote(texts);
     }
 
-    private const int LargestFile = 10_000_000;
+    /// <summary>
+    /// Takes in the text files of folders, each as a note: into the binder that is shown, or into a new one for each folder, as the
+    /// user picks. Subfolders become folders in the list. Nothing is added before all files are read, so Cancel leaves all as it was.
+    /// </summary>
+    public void BringInFolders(IReadOnlyList<string> folders)
+    {
+        var w = new FolderWindow(folders, _work.Binder.Name, NameForBinder);
+        AskFolders(w);
+        if (w.Choice == BringFolder.Cancel || w.Found is not { } found) return;
+        bool isNew = w.Choice == BringFolder.NewBinder;
+        var here = _work.Binder;
+        if (!isNew && !Unlocks(here)) return;
+
+        // The binder that is shown takes the files of all folders; a new one those of its folder
+        var into = found.Select(f => (Folder: f, Files: w.FilesOf(f).ToList(), Id: isNew ? Note.NewId() : here.Id, Read: new List<(string, NoteDoc, string)>())).Where(f => f.Files.Count > 0).ToList();
+        var all = into.SelectMany(f => f.Files.Select(file => (To: f, File: file))).ToList();
+        var problems = new List<string>();
+        if (!StepsWindow.Run(this, folders.Count == 1 ? "Add a folder" : "Add folders", "Reading file", all.Count, i =>
+            {
+                var (to, file) = all[i];
+                if (ReadFile(file.Path, to.Id, problems) is { } read) to.Read.Add((read.Title, read.Doc, file.Within));
+            })) return;
+
+        Note? first = null;
+        Binder? shown = null;
+        int count = 0;
+        var names = new List<string>();
+        if (!isNew) into = [into[0] with { Read = [.. into.SelectMany(f => f.Read)] }];
+        foreach (var (folder, _, id, read) in into.Where(f => f.Read.Count > 0))
+        {
+            var binder = here;
+            if (isNew)
+            {
+                var name = NameForBinder(folder.Name);
+                names.Add(name);
+                binder = _work.NewBinder(name, ColorForBinder(), id);
+            }
+            var made = _work.AddNotes(binder, read);
+            count += made.Count;
+            first ??= made[0];
+            shown ??= binder;
+        }
+        Log.Info($"{folders.Count} {(folders.Count == 1 ? "folder was" : "folders were")} added {(isNew ? "as new binders" : "to a binder")}: {count} notes, {problems.Count} files couldn't be read");
+        if (first != null)
+        {
+            ShowInList(shown!);
+            Show(first);
+            Editor?.Focus();
+            SayFor(10, $"Added {count:N0} {(count == 1 ? "note" : "notes")} {(names.Count > 1 ? $"in {names.Count} new binders" : isNew ? $"in the new binder \"{names[0]}\"" : $"to \"{here.Name}\"")}. They are in the list; a click on one opens its tab.");
+        }
+        TellProblems(problems);
+    }
+
+    private string? ColorForBinder() => Workspace.Colors.FirstOrDefault(c => _work.Binders.All(b => b.Color != c));
+
+    // A folder's name, or with a number behind it when a binder has that name
+    private string NameForBinder(string folder) =>
+        Exporter.Unique(folder.Length > 55 ? folder[..55].TrimEnd() : folder, name => _work.Binders.All(b => !b.Name.Equals(name, StringComparison.CurrentCultureIgnoreCase)));
+
+    /// <summary>Reads a file for a note in a binder; null with what is wrong when it can't be read.</summary>
+    private (string Title, NoteDoc Doc)? ReadFile(string file, string binder, List<string> problems)
+    {
+        try
+        {
+            if (new FileInfo(file).Length > TextFolder.LargestFile) throw new InvalidDataException("It is too large for a note (over 10 MB).");
+            return (Exporter.TitleOf(file), Exporter.Open(file, _work.Look, new BinderImages(_work.Store, binder)));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or NotSupportedException or System.Windows.Markup.XamlParseException)
+        {
+            Log.Warn("A file couldn't be opened as a note", e);
+            problems.Add($"{Path.GetFileName(file)}: {e.Message}");
+            return null;
+        }
+    }
+
+    private void TellProblems(List<string> problems)
+    {
+        if (problems.Count > 0) Dialogs.Tell(this, "Some files couldn't be opened", string.Join("\n", problems.Take(8)) + (problems.Count > 8 ? $"\nand {problems.Count - 8:N0} more" : ""));
+    }
 
     /// <summary>Reads files, and says which ones couldn't be read.</summary>
     private List<(string Title, NoteDoc Doc)> ReadFiles(IEnumerable<string> files)
     {
-        var read = new List<(string, NoteDoc)>();
         var problems = new List<string>();
-        foreach (var file in files)
-            try
-            {
-                if (new FileInfo(file).Length > LargestFile) throw new InvalidDataException("It is too large for a note (over 10 MB).");
-                read.Add((Exporter.TitleOf(file), Exporter.Open(file, _work.Look, new BinderImages(_work.Store, _work.Binder))));
-            }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or NotSupportedException or System.Windows.Markup.XamlParseException)
-            {
-                Log.Warn("A file couldn't be opened as a note", e);
-                problems.Add($"{Path.GetFileName(file)}: {e.Message}");
-            }
-        if (problems.Count > 0) Dialogs.Tell(this, "Some files couldn't be opened", string.Join("\n", problems.Take(8)));
+        var read = files.Select(f => ReadFile(f, _work.Binder.Id, problems)).OfType<(string, NoteDoc)>().ToList();
+        TellProblems(problems);
         return read;
     }
 
@@ -99,8 +177,10 @@ public partial class MainWindow
     {
         Note? last = null;
         if (_question != null) { _later.AddRange(files); _question.Activate(); return; } // it can be answered only once
-        if (!Unlocks(_work.Binder)) return;
-        foreach (var (title, doc) in ReadFiles(files.Where(f => !Directory.Exists(f)))) last = _work.NewNote(doc, title);
+        var folders = files.Where(Directory.Exists).ToList();
+        if (folders.Count > 0) Dispatcher.BeginInvoke(() => BringInFolders(folders)); // a folder dropped on the app's icon; the app may still be starting
+        if (folders.Count > 0 && folders.Count == files.Count() || !Unlocks(_work.Binder)) return;
+        foreach (var (title, doc) in ReadFiles(files.Except(folders))) last = _work.NewNote(doc, title);
         if (last != null) Show(last);
     }
 

@@ -1,4 +1,5 @@
 # Draws the app's icon (Assets\app.ico and Assets\app.png): a gold quill writing a line, with nothing behind it.
+# And the one of a note in the menu of the taskbar icon (Assets\page.ico): a written page with a folded corner.
 Add-Type -AssemblyName System.Drawing
 $assets = Join-Path $PSScriptRoot '..\src\ReadyNotes\Assets'
 
@@ -63,39 +64,69 @@ function Draw-SmallQuill($g, [int]$size) {
     Fill $g (New-Shape 'M 117 190 L 139 190 L 129 246 Z') $light
 }
 
-function New-IconBitmap([int]$size) {
+# Drawn in the pixels of its size, all edges on whole ones: in the menu it is only 16 to 32 pixels large
+function Draw-Page($g, [int]$size) {
+    $g.ResetTransform()
+    $u = $size / 16.0
+    function Px([double]$n) { [int][math]::Max(1, [math]::Round($n * $u, [MidpointRounding]::AwayFromZero)) }
+    $left = Px 2; $right = $size - $left; $top = Px 1; $bottom = $size - $top
+    $edge = Px 0.8; $fold = Px 4; $line = Px 0.8
+    $in = $edge * 1.4142 - $edge # how much further the slanted edge has to go in to be as thick as the others
+    Fill $g (New-Shape "M $left $top L $($right - $fold) $top L $right $($top + $fold) L $right $bottom L $left $bottom Z") $dark
+    Fill $g (New-Shape "M $($left + $edge) $($top + $edge) L $($right - $fold - $in) $($top + $edge) L $($right - $edge) $($top + $fold + $in) L $($right - $edge) $($bottom - $edge) L $($left + $edge) $($bottom - $edge) Z") (Color 255 250 236)
+    Fill $g (New-Shape "M $($right - $fold) $top L $right $($top + $fold) L $($right - $fold) $($top + $fold) Z") $light
+    # A title and three lines, the last one shorter
+    $from = $left + $edge + (Px 1); $wide = $right - $edge - (Px 1) - $from
+    $title = New-Object System.Drawing.SolidBrush $ink
+    $words = New-Object System.Drawing.SolidBrush (Color 122 100 70)
+    $g.SmoothingMode = 'None'
+    $g.FillRectangle($title, $from, [int]($top + (Px 3)), [int][math]::Round($wide * 0.45), $line)
+    $y = $top + (Px 6)
+    foreach ($part in 1, 1, 0.6) {
+        $g.FillRectangle($words, $from, [int]$y, [int][math]::Round($wide * $part), $line)
+        $y += Px 2
+    }
+}
+
+function New-IconBitmap([int]$size, [switch]$page) {
     $bmp = New-Object System.Drawing.Bitmap $size, $size, ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
     $g = [System.Drawing.Graphics]::FromImage($bmp)
     $g.SmoothingMode = 'AntiAlias'
     $g.PixelOffsetMode = 'HighQuality'
     $s = $size / 256.0
     $g.ScaleTransform($s, $s)
-    if ($size -lt 48) { Draw-SmallQuill $g $size } else { Draw-Quill $g }
+    if ($page) { Draw-Page $g $size } elseif ($size -lt 48) { Draw-SmallQuill $g $size } else { Draw-Quill $g }
     $g.Dispose()
     return , $bmp
 }
 
+# Writes the pictures of all sizes into one .ico file
+function Save-Icon([string]$name, [int[]]$sizes, [switch]$page) {
+    $pngs = @()
+    foreach ($size in $sizes) {
+        $bmp = New-IconBitmap $size -page:$page
+        $ms = New-Object System.IO.MemoryStream
+        $bmp.Save($ms, [System.Drawing.Imaging.ImageFormat]::Png)
+        if ($size -eq 256 -and -not $page) { $bmp.Save((Join-Path $assets 'app.png'), [System.Drawing.Imaging.ImageFormat]::Png) }
+        $bmp.Dispose()
+        $pngs += , $ms.ToArray()
+    }
+    $out = New-Object System.IO.MemoryStream
+    $w = New-Object System.IO.BinaryWriter $out
+    $w.Write([uint16]0); $w.Write([uint16]1); $w.Write([uint16]$sizes.Count)
+    $offset = 6 + 16 * $sizes.Count
+    for ($i = 0; $i -lt $sizes.Count; $i++) {
+        $dim = if ($sizes[$i] -eq 256) { 0 } else { $sizes[$i] }
+        $w.Write([byte]$dim); $w.Write([byte]$dim); $w.Write([byte]0); $w.Write([byte]0)
+        $w.Write([uint16]1); $w.Write([uint16]32); $w.Write([uint32]$pngs[$i].Length); $w.Write([uint32]$offset)
+        $offset += $pngs[$i].Length
+    }
+    foreach ($png in $pngs) { $w.Write([byte[]]$png) }
+    [System.IO.File]::WriteAllBytes((Join-Path $assets $name), $out.ToArray())
+    Write-Host "Wrote $name ($($out.Length) bytes)"
+}
+
 New-Item -ItemType Directory -Force $assets | Out-Null
 $sizes = 16, 20, 24, 32, 40, 48, 64, 128, 256
-$pngs = @()
-foreach ($size in $sizes) {
-    $bmp = New-IconBitmap $size
-    $ms = New-Object System.IO.MemoryStream
-    $bmp.Save($ms, [System.Drawing.Imaging.ImageFormat]::Png)
-    if ($size -eq 256) { $bmp.Save((Join-Path $assets 'app.png'), [System.Drawing.Imaging.ImageFormat]::Png) }
-    $bmp.Dispose()
-    $pngs += , $ms.ToArray()
-}
-$out = New-Object System.IO.MemoryStream
-$w = New-Object System.IO.BinaryWriter $out
-$w.Write([uint16]0); $w.Write([uint16]1); $w.Write([uint16]$sizes.Count)
-$offset = 6 + 16 * $sizes.Count
-for ($i = 0; $i -lt $sizes.Count; $i++) {
-    $dim = if ($sizes[$i] -eq 256) { 0 } else { $sizes[$i] }
-    $w.Write([byte]$dim); $w.Write([byte]$dim); $w.Write([byte]0); $w.Write([byte]0)
-    $w.Write([uint16]1); $w.Write([uint16]32); $w.Write([uint32]$pngs[$i].Length); $w.Write([uint32]$offset)
-    $offset += $pngs[$i].Length
-}
-foreach ($png in $pngs) { $w.Write([byte[]]$png) }
-[System.IO.File]::WriteAllBytes((Join-Path $assets 'app.ico'), $out.ToArray())
-Write-Host "Wrote app.ico ($($out.Length) bytes) and app.png"
+Save-Icon 'app.ico' $sizes
+Save-Icon 'page.ico' $sizes -page

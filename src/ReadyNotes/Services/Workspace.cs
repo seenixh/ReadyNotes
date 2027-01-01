@@ -115,9 +115,10 @@ public sealed partial class Workspace
         NotesChanged?.Invoke();
     }
 
-    public Binder NewBinder(string name, string? color)
+    /// <param name="id">For a binder whose notes are read before it is there.</param>
+    public Binder NewBinder(string name, string? color, string? id = null)
     {
-        var p = new Binder { Id = Note.NewId(), Name = name.Trim(), Color = color, Position = Binders.Count == 0 ? 0 : Binders.Max(x => x.Position) + 1 };
+        var p = new Binder { Id = id ?? Note.NewId(), Name = name.Trim(), Color = color, Position = Binders.Count == 0 ? 0 : Binders.Max(x => x.Position) + 1 };
         Binders.Add(Add(p));
         NotesChanged?.Invoke();
         return p;
@@ -282,6 +283,34 @@ public sealed partial class Workspace
         }
         NotesChanged?.Invoke();
         return n;
+    }
+
+    /// <summary>
+    /// Adds many notes at once, as they come out of a folder. They stand in the list in the order given, each in the folder that
+    /// is named with it, if any; none of them gets a tab, as there may be hundreds.
+    /// </summary>
+    public List<Note> AddNotes(Binder binder, IReadOnlyList<(string Title, NoteDoc Doc, string Folder)> contents)
+    {
+        var now = DateTime.UtcNow;
+        var folders = new Dictionary<string, NoteFolder>();
+        var made = new List<(Note Note, string Doc)>();
+        foreach (var (title, doc, within) in contents)
+        {
+            if (within.Length > 0 && !folders.ContainsKey(within))
+            {
+                var f = FolderNamed(binder, within) ?? new NoteFolder { Id = Note.NewId(), BinderId = binder.Id, Name = within };
+                if (_folders.TryAdd(f.Id, f)) Store.SaveFolder(f);
+                folders[within] = f;
+            }
+            var at = now.AddMilliseconds(-made.Count); // the first one counts as the newest, so it stands on top
+            var n = new Note { Id = Note.NewId(), BinderId = binder.Id, Created = at, Modified = at, CustomTitle = title, FolderId = within.Length > 0 ? folders[within].Id : null, Text = PlainText.OfNote(doc) };
+            n.AutoTitle = PlainText.TitleOf(n.Text);
+            _notes[n.Id] = n;
+            made.Add((n, DocXml.Write(doc)));
+        }
+        Store.AddNotes(made);
+        NotesChanged?.Invoke();
+        return [.. made.Select(m => m.Note)];
     }
 
     public void OpenTab(Note n)

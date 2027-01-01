@@ -144,6 +144,17 @@ public class TaskbarMenuTests
     });
 
     [Fact]
+    public void The_icon_of_a_note_is_there_and_is_not_the_one_of_the_app()
+    {
+        byte[] Of(string name) => File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, name));
+        var page = Of(TaskbarMenu.NoteIcon);
+        Assert.Equal([0, 0, 1, 0], page[..4]);
+        var sizes = Enumerable.Range(0, page[4]).Select(i => (int)page[6 + 16 * i]).ToList();
+        Assert.Empty(new[] { 16, 20, 24, 32 }.Except(sizes)); // what the menu takes at 100 to 200 %
+        Assert.NotEqual(Of("quill.ico"), page);
+    }
+
+    [Fact]
     public void After_the_update_it_starts_with_the_notes_written_in_last() => Ui.Run(() =>
     {
         using var app = Empty();

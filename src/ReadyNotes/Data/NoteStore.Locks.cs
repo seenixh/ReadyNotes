@@ -282,8 +282,8 @@ public sealed class NoteImages(NoteStore store, Note note) : INoteImages
 }
 
 /// <summary>The pictures of notes that are on their way into a binder.</summary>
-public sealed class BinderImages(NoteStore store, Binder binder) : INoteImages
+public sealed class BinderImages(NoteStore store, string binder) : INoteImages
 {
     public byte[]? Get(string id) => store.Get(id);
-    public string Add(byte[] data) => store.Add(data, binder.Id);
+    public string Add(byte[] data) => store.Add(data, binder);
 }

@@ -89,7 +89,7 @@ Name: "desktopicon"; Description: "Put a shortcut on the desktop"; Flags: unchec
 Source: "{#Source}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 ; A picture that Windows has loaded for a file stays until the next sign-in, whatever comes into that file. So the icon has a
-; file of its own, and WITH ANOTHER ICON THAT FILE NEEDS ANOTHER NAME (here, in ReadyNotes.csproj and in TaskbarMenu.cs).
+; file of its own, and WITH ANOTHER ICON THAT FILE NEEDS ANOTHER NAME (here and in ReadyNotes.csproj).
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#ExeName}"; IconFilename: "{app}\{#IconFile}"; Comment: "Notes in tabs that save themselves as you type"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#ExeName}"; IconFilename: "{app}\{#IconFile}"; Tasks: desktopicon
